@@ -17,7 +17,8 @@ def shop(tmp_path):
     git(repo, "init", "-q")
     git(repo, "add", ".")
     git(repo, "commit", "-qm", "x")
-    put(tmp_path, {"report.xml": REPORT, "bin/ps": "#!/bin/sh\ncat \"$FAKE_PS\"\n", "ps.txt": "/bin/zsh\n",
+    put(tmp_path, {"report.xml": REPORT, "bin/ps": "#!/bin/sh\ncat \"$FAKE_PS\"\ncase \"$*\" in *command=*) cat \"$FAKE_PS.args\";; esac\n", "ps.txt": "/bin/zsh\n",
+                   "ps.txt.args": "/bin/zsh -c grep com.intellij.idea.Main /Applications/IntelliJ IDEA.app/Contents/MacOS/idea\n",
                    "inspect.sh": '#!/bin/sh\nprintf "%s\\n" "$@" > "$FAKE_ARGS"\n[ -n "$FAKE_EMPTY" ] || { cp "$FAKE_REPORT" "$3/R.xml"; echo "<i/>" > "$3/.descriptions.xml"; }\nexit ${FAKE_EXIT:-0}\n'})
     for f in ("bin/ps", "inspect.sh"):
         (tmp_path / f).chmod(0o755)
@@ -94,3 +95,21 @@ def test_staged_and_deleted_files(shop):
     (shop.repo / B).unlink()
     code, out = shop()
     assert code == 1 and "NewOne" in out and "OtherFile" not in out
+
+
+def test_list_says_open_or_closed_and_the_changed_lines(shop):
+    put(shop.repo, {A: "class A {\n int x;\n int y;\n}\n// end\n", "src/main/java/shop/New.java": "class New {}\n"})
+    code, out = shop("--list")
+    assert code == 0 and "IntelliJ: closed" in out and f"project: {shop.repo.resolve()}" in out
+    assert f"- {A} · changed lines: 2-3, 5\n" in out and "New.java · changed lines: all, new file" in out and B not in out
+    (shop.tmp / "ps.txt").write_text("/Applications/IntelliJ IDEA.app/Contents/MacOS/idea\n")
+    code, out = shop("--list")
+    assert code == 0 and "IntelliJ: open" in out and not (shop.tmp / "args.txt").exists()
+
+
+def test_list_opens_folders_and_needs_no_intellij_or_profile(shop):
+    (shop.repo / ".idea/inspectionProfiles/Project_Default.xml").unlink()
+    code, out = shop("src", "--list")
+    assert code == 0 and f"- {A}\n" in out and f"- {B}\n" in out and "changed lines" not in out
+    code, out = shop("--list", "Nope.java")
+    assert code == 2 and "no such file" in out

@@ -140,16 +140,18 @@ It never says "no impact". It says what it found, and what it could not follow.
 | `/intellij-inspect` | everything uncommitted: staged, unstaged and new files |
 | `/intellij-inspect @OrderService.java` | the files or folders you name |
 
-**Before the first run:**
+It works with IntelliJ open or closed, and finds out by itself which it is:
 
-- IntelliJ IDEA is installed, and has opened the project once with the right JDK.
-- The project has an inspection profile. In IntelliJ: Settings > Editor > Inspections, copy the profile to the project, then Apply.
+| IntelliJ is | How it runs | Set up once |
+| --- | --- | --- |
+| **open**, with the project | Cursor asks it through IntelliJ's MCP server | IntelliJ 2025.2 or later: Settings > AI > MCP Server, enable it, copy the client configuration into `~/.cursor/mcp.json`, restart Cursor. Leave "brave mode" off |
+| **closed** | IntelliJ's command line, in the background. Can take several minutes | Open the project once with the right JDK. Then Settings > Editor > Inspections, copy the profile to the project, Apply |
 
-**Close IntelliJ before each run.** Its command line does not work while it is open. A run can take several minutes.
+The two can differ a little: some inspections run only from the command line or with Code > Inspect Code.
 
 For uncommitted files it fixes problems on the lines you changed, and only counts the older ones. If it could not run, it says "not run", never "no problems".
 
-It is new: tested with a stand-in for IntelliJ, not yet with a real one.
+It is new: the command line was tested with a stand-in for IntelliJ, and the MCP way not yet at all.
 
 ## Start
 

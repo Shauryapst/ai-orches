@@ -55,7 +55,8 @@ Open the repo, switch to **Agent** mode (Shift+Tab), and type `/setup-repo`. It 
 | "Switch to Agent mode" | Shift+Tab, then send it again |
 | It works, but not as you expected | `/devflow-help` and your question |
 | Wrong build command | correct it in `AGENTS.md` |
-| `/intellij-inspect` says "IntelliJ is open" | close IntelliJ and type it again |
+| `/intellij-inspect` says the MCP server is not connected | connect it ([README](README.md#intellijs-inspections-in-cursor)), or close IntelliJ and type it again |
+| `/intellij-inspect` still shows a problem you fixed | click into IntelliJ once, so that it reads the file again |
 | `/intellij-inspect` says "no inspection profile" | in IntelliJ: Settings > Editor > Inspections, copy the profile to the project, then Apply |
 | "not run: no XML report found" | the tool writes only HTML. `/setup-repo` shows the line that switches XML on |
 

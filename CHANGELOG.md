@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.2.0 — 2026-12-27
+
+**`/intellij-inspect` works while IntelliJ is open.** It asks the open IntelliJ through its MCP server (2025.2 or later), and uses the command line only when IntelliJ is closed. You type the same.
+
+- A file that timed out, was skipped or did not come back is "not run", never a pass.
+- Fixed: it could say "IntelliJ is open" when another process only mentioned IntelliJ's path.
+- MCP server not connected: it says how to connect it, and changes no settings itself.
+
+**Tested here:** finding the files, the changed lines, and whether IntelliJ is open. **Not tested yet:** the MCP way, a real IntelliJ, real Cursor.
+
+**Upgrading:** `./install.sh`, then restart Cursor.
+
 ## 2.1.0 — 2026-12-27
 
 **New command: `/intellij-inspect`.** Runs IntelliJ IDEA's own inspections from the command line, on uncommitted changes (new files included) or on the files and folders you name, and fixes what they find.

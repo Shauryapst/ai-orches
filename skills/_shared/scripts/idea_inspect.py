@@ -2,6 +2,7 @@
 """Run IntelliJ IDEA's inspections on uncommitted changes, or on chosen files. Changes nothing in the code.
 
   idea_inspect.py <project> [file or folder ...] [--profile XML] [--idea inspect.sh]
+  idea_inspect.py <project> [file or folder ...] --list     only say whether IntelliJ is open, and which files and lines count
 
 Without files: everything uncommitted, new files included, and problems on changed lines are listed apart.
 IntelliJ can only inspect a folder, so this runs the smallest folder that holds the files and filters the result.
@@ -22,7 +23,9 @@ from collections import defaultdict
 PLACES = ("/Applications/IntelliJ IDEA*.app/Contents/bin/inspect.sh", "~/Applications/IntelliJ IDEA*.app/Contents/bin/inspect.sh",
           "/opt/idea*/bin/inspect.sh", "/opt/intellij*/bin/inspect.sh", "/snap/intellij-idea-*/current/bin/inspect.sh",
           "~/.local/share/JetBrains/Toolbox/apps/intellij-idea*/bin/inspect.sh")
-RUNNING = re.compile(r"IntelliJ IDEA[^/]*\.app/Contents/MacOS/idea|com\.intellij\.idea\.Main|^\S*/bin/idea(64)?(\s|$)", re.M)
+# The program itself, not any command that only mentions it, such as the shell that started this script
+APP = re.compile(r"(^|/)idea(64)?$", re.M)
+JAVA = re.compile(r"^\S*java\s.*\bcom\.intellij\.idea\.Main\b", re.M)
 ORDER = ["ERROR", "WARNING", "WEAK WARNING"]
 
 
@@ -104,6 +107,37 @@ def problems(out, repo):
     return sorted(rows, key=lambda r: (ORDER.index(r[0]) if r[0] in ORDER else len(ORDER), r[1:]))
 
 
+def is_open():
+    def ps(column):
+        return subprocess.run(["ps", "-axo", column + "="], capture_output=True, text=True, errors="replace").stdout
+    return bool(APP.search(ps("comm")) or JAVA.search(ps("command")))
+
+
+def ranges(lines):
+    out = []
+    for n in sorted(lines):
+        if out and out[-1][1] == n - 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in out) or "none, only deletions"
+
+
+def list_files(repo, want, changed, new_files):
+    """What an open IntelliJ has to be asked for: single files, because it takes no folders."""
+    names = []
+    for p in want:
+        rel = os.path.relpath(p, repo)
+        if os.path.isdir(p):
+            names += [f for f in git(repo, "ls-files", "-co", "--exclude-standard", "--", rel).splitlines() if os.path.isfile(os.path.join(repo, f))]
+        else:
+            names.append(rel.replace(os.sep, "/"))
+    print("IntelliJ: " + ("open" if is_open() else "closed"))
+    print("project: " + repo)
+    for f in dict.fromkeys(names):
+        print("- " + f + ("" if changed is None else " · changed lines: " + ("all, new file" if f in new_files else ranges(changed[f]))))
+
+
 def show(title, rows):
     if rows:
         print(f"\n{title} ({len(rows)}):")
@@ -118,10 +152,11 @@ def main():
     ap.add_argument("files", nargs="*")
     ap.add_argument("--profile", default="")
     ap.add_argument("--idea", default="")
+    ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
     repo = os.path.realpath(a.project)
 
-    changed = None
+    changed, new_files = None, set()
     if a.files:
         want = []
         for f in a.files:
@@ -137,10 +172,14 @@ def main():
         if not want:
             not_run("nothing is uncommitted. Name the files to inspect instead")
 
+    if a.list:
+        list_files(repo, want, changed, new_files)
+        return
+
     idea = find_idea(a.idea)
     profile = find_profile(repo, a.profile)
-    if RUNNING.search(subprocess.run(["ps", "-axo", "command="], capture_output=True, text=True, errors="replace").stdout):
-        not_run("IntelliJ is open, and its command line works only when it is closed. Close it and try again")
+    if is_open():
+        not_run("IntelliJ is open, and its command line works only when it is closed. Ask the open one through its MCP server, or close it and try again")
 
     folder = os.path.commonpath([p if os.path.isdir(p) else os.path.dirname(p) for p in want])
     out = tempfile.mkdtemp(prefix="idea-inspect-")
