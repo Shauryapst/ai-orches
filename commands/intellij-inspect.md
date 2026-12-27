@@ -13,14 +13,17 @@ Run IntelliJ IDEA's own inspections from the command line, on uncommitted change
 
 From the project root, the folder that holds `.idea`:
 
+Run the first line together with the one you need:
+
 ```bash
-python3 ~/.cursor/scripts/idea_inspect.py .                                      # uncommitted
-python3 ~/.cursor/scripts/idea_inspect.py . src/main/java/shop/OrderService.java  # selected files or folders
+I="$(find ~/.cursor/skills/devflow ~/.cursor/plugins -name idea_inspect.py 2>/dev/null | head -1)"; echo "script: $I"
+python3 "$I" .                                       # uncommitted
+python3 "$I" . src/main/java/shop/OrderService.java  # selected files or folders
 ```
 
 It opens the project in a hidden IntelliJ and can take several minutes: give it time, or run it in the background. Run it only in a project the user trusts, because IntelliJ may run its build.
 
-The script is missing → say that `~/.cursor/scripts/idea_inspect.py` has to be installed, and stop. Do not write your own.
+No script found → say that DevFlow has to be installed again with `./install.sh`, and stop. Do not write your own.
 
 **"Not run"** → show the reason and what to do, and stop. It is never a pass. Do not close IntelliJ, install it or create a profile yourself: the user does that. IntelliJ must stay open → they can use **Code > Inspect Code** there, and paste the findings here.
 

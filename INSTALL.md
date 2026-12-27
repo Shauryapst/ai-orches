@@ -2,7 +2,7 @@
 
 Once per machine, then once per service. About five minutes.
 
-**You need:** Cursor 2.4 or later, `python3`, `git`. Optional: `gh` for pull requests, Docker for tests with a real database.
+**You need:** Cursor 2.4 or later, `python3`, `git`. Optional: `gh` for pull requests, Docker for tests with a real database, IntelliJ IDEA for `/intellij-inspect`.
 
 ## 1. On your machine
 
@@ -16,14 +16,15 @@ shows what would change. Then:
 ./install.sh
 ```
 
-Restart Cursor and type `/` in the Agent chat: `story`, `devflow-help`, `impact`, `prove`, `review-pr` and `setup-repo` are there.
+Restart Cursor and type `/` in the Agent chat: `story`, `devflow-help`, `impact`, `prove`, `intellij-inspect`, `review-pr` and `setup-repo` are there.
 
 | Puts | Where |
 | --- | --- |
 | 6 skills | `~/.cursor/skills/devflow/` |
+| 1 command | `~/.cursor/commands/intellij-inspect.md` |
 | 4 helpers | `~/.cursor/agents/devflow-*.md` |
 
-It replaces both on every run, removes version 1 (`ai-orchestrator`), and never touches a repo.
+It replaces these on every run, removes version 1 (`ai-orchestrator`), and never touches a repo.
 
 | Option | Does |
 | --- | --- |
@@ -54,6 +55,8 @@ Open the repo, switch to **Agent** mode (Shift+Tab), and type `/setup-repo`. It 
 | "Switch to Agent mode" | Shift+Tab, then send it again |
 | It works, but not as you expected | `/devflow-help` and your question |
 | Wrong build command | correct it in `AGENTS.md` |
+| `/intellij-inspect` says "IntelliJ is open" | close IntelliJ and type it again |
+| `/intellij-inspect` says "no inspection profile" | in IntelliJ: Settings > Editor > Inspections, copy the profile to the project, then Apply |
 | "not run: no XML report found" | the tool writes only HTML. `/setup-repo` shows the line that switches XML on |
 
 **Changing DevFlow itself:** raise `VERSION` and the version in `.cursor-plugin/plugin.json` together, then `make test`.

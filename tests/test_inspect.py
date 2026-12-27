@@ -1,6 +1,6 @@
 """/intellij-inspect, with a stand-in for IntelliJ: which files are inspected, and that "not run" is never a pass."""
 import pytest
-from conftest import ROOT, git, put, py
+from conftest import git, put, py
 
 A, B = "src/main/java/shop/A.java", "src/main/java/shop/B.java"
 PROBLEM = '<problem><file>file://$PROJECT_DIR$/{}</file><line>{}</line><problem_class id="{}" severity="{}">x</problem_class><description>Say &lt;code&gt;why&lt;/code&gt;</description></problem>'
@@ -26,7 +26,7 @@ def shop(tmp_path):
         import os
         base = dict(PATH=f"{tmp_path}/bin:{os.environ['PATH']}", FAKE_PS=str(tmp_path / "ps.txt"),
                     FAKE_ARGS=str(tmp_path / "args.txt"), FAKE_REPORT=str(tmp_path / "report.xml"))
-        return py(ROOT / "standalone/scripts/idea_inspect.py", repo, *args, "--idea", tmp_path / "inspect.sh", **{**base, **env})
+        return py("_shared/scripts/idea_inspect.py", repo, *args, "--idea", tmp_path / "inspect.sh", **{**base, **env})
     go.repo, go.tmp = repo, tmp_path
     return go
 
@@ -94,8 +94,3 @@ def test_staged_and_deleted_files(shop):
     (shop.repo / B).unlink()
     code, out = shop()
     assert code == 1 and "NewOne" in out and "OtherFile" not in out
-
-
-def test_stands_alone():
-    for p in [ROOT / "standalone/commands/intellij-inspect.md", ROOT / "standalone/scripts/idea_inspect.py"]:
-        assert "devflow" not in p.read_text().lower(), p

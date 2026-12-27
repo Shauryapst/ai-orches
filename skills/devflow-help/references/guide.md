@@ -9,6 +9,7 @@
 | write one rule or class strictly test-first, without a story file | `/story test-first: <rule>` |
 | know what a change breaks elsewhere | `/impact <change>` |
 | check code that is already written | `/prove` |
+| run IntelliJ's inspections on uncommitted changes, or on chosen files | `/intellij-inspect`, `/intellij-inspect @OrderService.java` |
 | review someone's pull request | `/review-pr <number>` |
 | see where you are, what is done and what is left | `/devflow-help` |
 | ask something, from any chat | `/devflow-help <question>` |

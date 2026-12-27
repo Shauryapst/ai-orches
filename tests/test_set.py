@@ -6,8 +6,9 @@ import pytest
 from conftest import ROOT, SKILLS, run
 
 NAMES = ["devflow-help", "impact", "prove", "review-pr", "setup-repo", "story"]
+COMMANDS = ["intellij-inspect"]
 AGENTS = ["devflow-builder", "devflow-checker", "devflow-planner", "devflow-reviewer"]
-DOCS = sorted([*SKILLS.rglob("*.md"), *SKILLS.rglob("*.mdc"), *(ROOT / "agents").glob("*.md"), *(ROOT / "evals").glob("*.md"), ROOT / "README.md", ROOT / "WORKFLOWS.md", ROOT / "INSTALL.md"])
+DOCS = sorted([*SKILLS.rglob("*.md"), *SKILLS.rglob("*.mdc"), *(ROOT / "commands").glob("*.md"), *(ROOT / "agents").glob("*.md"), *(ROOT / "evals").glob("*.md"), ROOT / "README.md", ROOT / "WORKFLOWS.md", ROOT / "INSTALL.md"])
 name = lambda p: str(p.relative_to(ROOT))
 
 
@@ -19,6 +20,7 @@ def front(p):
 def test_the_skills_and_four_helpers():
     assert sorted(p.parent.name for p in SKILLS.glob("*/SKILL.md")) == NAMES
     assert sorted(p.stem for p in (ROOT / "agents").glob("*.md")) == AGENTS
+    assert sorted(p.stem for p in (ROOT / "commands").glob("*.md")) == COMMANDS
 
 
 @pytest.mark.parametrize("n", NAMES)
@@ -62,7 +64,7 @@ def test_scripts_and_options_named_in_the_docs_exist(p):
     for s in re.findall(r"([\w]+\.py)\b", t):
         assert list(SKILLS.rglob(s)) or (ROOT / "evals" / s).exists(), s
     for line in t.splitlines():
-        m = re.search(r"(service_map|quality_check|coverage_check|break_check|story_check|slices|doctor)\.py", line)
+        m = re.search(r"(service_map|quality_check|coverage_check|break_check|story_check|slices|doctor|idea_inspect)\.py", line)
         if m:
             src = next(SKILLS.rglob(m.group(0))).read_text()
             for o in re.findall(r"(?<=\s)--([a-z]+)\b", line[m.end():].split("|")[0]):
@@ -93,6 +95,27 @@ def fake_v1(home):
     (home / "agents/orch-curator.md").write_text("my own helper with the same name")
     (home / "agents/mine.md").write_text("x")
     (home / "devflow-models.md").write_text("plan: same")
+
+
+def inspect_script(tmp_path):
+    """What the command's own first line finds after an install."""
+    line = re.search(r'^(I=.*?\)");', (ROOT / "commands/intellij-inspect.md").read_text(), re.M).group(1)
+    code, out = run(["bash", "-c", line + '; python3 "$I" --help'], HOME=str(tmp_path))
+    return code == 0 and "inspect.sh" in out
+
+
+def test_the_command_comes_and_goes_with_devflow(tmp_path):
+    home = tmp_path / ".cursor"
+    (home / "commands").mkdir(parents=True)
+    (home / "commands/mine.md").write_text("x")
+    env = dict(CURSOR_HOME=str(home), HOME=str(tmp_path))
+    plain, plugin = home / "commands/intellij-inspect.md", home / "plugins/local/devflow/commands/intellij-inspect.md"
+    for options, here, gone in [([], plain, plugin), (["--plugin"], plugin, plain), ([], plain, plugin)]:
+        code, out = run([ROOT / "install.sh", *options], **env)
+        assert code == 0 and here.exists() and not gone.exists() and inspect_script(tmp_path), out
+    code, out = run([ROOT / "install.sh", "--uninstall", "--yes"], **env)
+    assert code == 0 and not plain.exists() and not inspect_script(tmp_path)
+    assert (home / "commands/mine.md").exists()
 
 
 def test_install_replaces_version_1_and_leaves_the_rest(tmp_path):

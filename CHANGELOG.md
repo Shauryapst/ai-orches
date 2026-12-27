@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.0 — 2026-12-27
+
+**New command: `/intellij-inspect`.** Runs IntelliJ IDEA's own inspections from the command line, on uncommitted changes (new files included) or on the files and folders you name, and fixes what they find.
+
+- Installed with DevFlow, but not a step of any workflow: it runs only when you type it.
+- Uncommitted: problems on lines you changed are listed apart from older ones in the same files.
+- IntelliJ open, no profile, a failed run or no report: "not run", never a pass.
+
+**Tested here:** the script, with a stand-in for IntelliJ. **Not tested yet:** with a real IntelliJ, and in real Cursor.
+
+**Upgrading:** `./install.sh`, then restart Cursor.
+
 ## 2.0.0 — 2026-12-26
 
 **DevFlow: six commands instead of 21 skills, two for every day.** Rebuilt around two questions: do the tests really satisfy the story, and what else does my change affect?

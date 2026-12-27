@@ -1,21 +1,22 @@
 #!/usr/bin/env bash
 # Install DevFlow for Cursor, once per machine.
 #
-#   ./install.sh                       skills and subagents into ~/.cursor (or $CURSOR_HOME)
+#   ./install.sh                       skills, command and subagents into ~/.cursor (or $CURSOR_HOME)
 #   ./install.sh --plugin              the same set as a local Cursor plugin instead (~/.cursor/plugins/local)
 #   ./install.sh --dry-run             show what would change, change nothing
-#   ./install.sh --to-harness <dir>    put the set into a harness repo instead (<dir>/skills, <dir>/agents)
+#   ./install.sh --to-harness <dir>    put the set into a harness repo instead (<dir>/skills, <dir>/commands, <dir>/agents)
 #   ./install.sh --uninstall [--yes]   remove the set, however it was installed
 #
 # Each repo is then set up from inside Cursor with /setup-repo. This script never touches a repo.
 #
-# skills/devflow and the four devflow-*.md helpers are replaced on every run, so edit this set
+# skills/devflow, commands/intellij-inspect.md and the four devflow-*.md helpers are replaced on every run, so edit this set
 # and re-run, never the installed copy. Version 1 (skills/ai-orchestrator, orch-*.md) is removed.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 VERSION="$(cat "$HERE/VERSION" 2>/dev/null || echo dev)"
 AGENTS=(devflow-planner devflow-builder devflow-checker devflow-reviewer)
+COMMANDS=(intellij-inspect)
 OLD_AGENTS=(orch-implementer orch-verifier orch-analyst orch-curator tdd-implementer tdd-verifier tdd-analyst tdd-curator)
 
 DRY=0; UNINSTALL=0; YES=0; HARNESS=""; PLUGIN=0
@@ -37,6 +38,7 @@ if [[ $PLUGIN -eq 1 && -n "$HARNESS" ]]; then echo "--plugin and --to-harness do
 if [[ -n "$HARNESS" ]]; then BASE="$(cd "$HARNESS" && pwd)"; else BASE="${CURSOR_HOME:-$HOME/.cursor}"; fi
 SKILLS_DEST="$BASE/skills/devflow"
 AGENTS_DEST="$BASE/agents"
+COMMANDS_DEST="$BASE/commands"
 PLUGIN_DEST="$BASE/plugins/local/devflow"
 
 run() { if [[ $DRY -eq 1 ]]; then echo "  would: $*"; else "$@"; fi; }
@@ -69,8 +71,9 @@ old_layout() {
 # Cursor loads the plain install and the plugin side by side, so only one may stay.
 remove_plain() {
   [[ -d "$SKILLS_DEST" ]] || return 0
-  say "• plain install found: $SKILLS_DEST and the devflow-* helpers → removing"
+  say "• plain install found: $SKILLS_DEST the command and the devflow-* helpers → removing"
   run rm -rf "$SKILLS_DEST"
+  for c in "${COMMANDS[@]}"; do run rm -f "$COMMANDS_DEST/$c.md"; done
   for a in "${AGENTS[@]}"; do run rm -f "$AGENTS_DEST/$a.md"; done
 }
 remove_plugin() {
@@ -82,10 +85,11 @@ remove_plugin() {
 if [[ $UNINSTALL -eq 1 ]]; then
   if [[ $DRY -eq 0 && $YES -eq 0 ]]; then
     if [[ ! -t 0 ]]; then echo "Not a terminal: add --yes to uninstall." >&2; exit 2; fi
-    read -r -p "Remove DevFlow (skills, devflow-* helpers, local plugin) from $BASE? Repos are left alone. [y/N] " a
+    read -r -p "Remove DevFlow (skills, /intellij-inspect, devflow-* helpers, local plugin) from $BASE? Repos are left alone. [y/N] " a
     [[ "$a" == "y" || "$a" == "Y" ]] || { say "Nothing removed."; exit 0; }
   fi
   run rm -rf "$SKILLS_DEST"
+  for c in "${COMMANDS[@]}"; do run rm -f "$COMMANDS_DEST/$c.md"; done
   for a in "${AGENTS[@]}"; do run rm -f "$AGENTS_DEST/$a.md"; done
   remove_plugin
   old_layout
@@ -102,12 +106,12 @@ if [[ $PLUGIN -eq 1 ]]; then
   remove_plain
   run rm -rf "$PLUGIN_DEST"
   run mkdir -p "$PLUGIN_DEST"
-  for f in .cursor-plugin skills agents README.md CHANGELOG.md VERSION; do run cp -R "$HERE/$f" "$PLUGIN_DEST/"; done
+  for f in .cursor-plugin skills commands agents README.md CHANGELOG.md VERSION; do run cp -R "$HERE/$f" "$PLUGIN_DEST/"; done
   if [[ $DRY -eq 0 ]]; then
     find "$PLUGIN_DEST" -name __pycache__ -prune -exec rm -rf {} +
     find "$PLUGIN_DEST/skills" -name "*.py" -exec chmod +x {} +
   fi
-  say "✓ plugin    → $PLUGIN_DEST ($(count_skills "$HERE/skills") skills, ${#AGENTS[@]} subagents)"
+  say "✓ plugin    → $PLUGIN_DEST ($(count_skills "$HERE/skills") skills, ${#COMMANDS[@]} command, ${#AGENTS[@]} subagents)"
 else
   # 1. Skills: replace the managed folder so renamed or removed skills do not linger
   remove_plugin
@@ -119,7 +123,12 @@ else
   if [[ $DRY -eq 0 ]]; then find "$SKILLS_DEST" -name "*.py" -exec chmod +x {} +; fi
   say "✓ skills    → $SKILLS_DEST ($(count_skills "$HERE/skills") skills)"
 
-  # 2. Subagents: flat files (Cursor treats every .md under agents/ as a subagent)
+  # 2. Command: one flat file. Its script comes with the skills, in _shared/scripts
+  run mkdir -p "$COMMANDS_DEST"
+  for c in "${COMMANDS[@]}"; do run cp "$HERE/commands/$c.md" "$COMMANDS_DEST/$c.md"; done
+  say "✓ command   → $COMMANDS_DEST (${COMMANDS[*]})"
+
+  # 3. Subagents: flat files (Cursor treats every .md under agents/ as a subagent)
   run mkdir -p "$AGENTS_DEST"
   for a in "${AGENTS[@]}"; do run cp "$HERE/agents/$a.md" "$AGENTS_DEST/$a.md"; done
   say "✓ subagents → $AGENTS_DEST (${AGENTS[*]})"
@@ -131,7 +140,7 @@ if [[ -d "$BASE/plugins/cache" ]]; then
   [[ -n "$hit" ]] && say "• DevFlow is also installed as a marketplace plugin (${hit%/skills/*}): remove it in Cursor under Customize, or every command shows twice"
 fi
 
-# 3. Skills that compete with these flows
+# 4. Skills that compete with these flows
 for d in "$BASE/skills" "$HOME/.claude/skills" "$HOME/.codex/skills"; do
   [[ -d "$d" ]] || continue
   for c in test-driven-development tdd writing-plans executing-plans; do

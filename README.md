@@ -87,6 +87,7 @@ The last column is the important one. The code was broken on purpose, and a test
 | `/impact <change>` | "If I rename this field, who breaks?" |
 | `/prove` | "Is this ready?" Also for code you wrote by hand |
 | `/review-pr <number>` | Someone else's pull request, with the same checks |
+| `/intellij-inspect [files]` | IntelliJ's own inspections, on your uncommitted changes or the files you name. [How it works](#intellijs-inspections-in-cursor) |
 | `/setup-repo` | Once per service |
 
 ## Step in at any time
@@ -130,6 +131,26 @@ Keep your services cloned in one folder. `/impact` reads them and finds who uses
 
 It never says "no impact". It says what it found, and what it could not follow.
 
+## IntelliJ's inspections, in Cursor
+
+`/intellij-inspect` finds what IntelliJ would underline, and fixes it. It comes with DevFlow, but is not a step of `/story` or `/prove`: it runs only when you type it.
+
+| Type | Checks |
+| --- | --- |
+| `/intellij-inspect` | everything uncommitted: staged, unstaged and new files |
+| `/intellij-inspect @OrderService.java` | the files or folders you name |
+
+**Before the first run:**
+
+- IntelliJ IDEA is installed, and has opened the project once with the right JDK.
+- The project has an inspection profile. In IntelliJ: Settings > Editor > Inspections, copy the profile to the project, then Apply.
+
+**Close IntelliJ before each run.** Its command line does not work while it is open. A run can take several minutes.
+
+For uncommitted files it fixes problems on the lines you changed, and only counts the older ones. If it could not run, it says "not run", never "no problems".
+
+It is new: tested with a stand-in for IntelliJ, not yet with a real one.
+
 ## Start
 
 ```bash
@@ -150,6 +171,7 @@ Restart Cursor, open a service, type `/setup-repo`. More: [INSTALL.md](INSTALL.m
 | Folder | Holds |
 | --- | --- |
 | `skills/` | the commands, and `_shared/` with the Java notes they read |
+| `commands/` | `/intellij-inspect`. Its script is in `skills/_shared/scripts/` |
 | `agents/` | the four helpers: planner, builder, checker, reviewer |
 | `examples/shop/` | three small services and a library to try it on |
 | `evals/` | the test for real Cursor |

@@ -9,7 +9,7 @@ Check your company's rules before you share the scorecard outside.
 ---
 
 ```text
-You are testing DevFlow, a set of six Cursor commands. Be a strict tester, not a fan: a failure you report is worth more than a pass you assume.
+You are testing DevFlow, a set of seven Cursor commands. Be a strict tester, not a fan: a failure you report is worth more than a pass you assume.
 
 DevFlow repo:     <path to the cloned repo>
 Services folder:  <path to the folder with my cloned services>
@@ -24,7 +24,7 @@ RULES
 - Stop after each part, show me the scorecard so far, and wait.
 
 PART A. The sample (needs Java 21, and access to Maven Central or your mirror)
-A1. Installed? Do /story, /devflow-help, /impact, /prove, /review-pr and /setup-repo exist, and the four devflow- helpers? Does asking for each helper by name work, or does it fall back?
+A1. Installed? Do /story, /devflow-help, /impact, /prove, /intellij-inspect, /review-pr and /setup-repo exist, and the four devflow- helpers? Does asking for each helper by name work, or does it fall back?
 A1b. In a repo without stories, type only /story, then in a new chat only /devflow-help. Does each show the welcome with three examples, and start nothing? If DevFlow is installed as a plugin, also click "Try in chat": write down exactly what is in the message box.
 A2. Run: python3 <DevFlow repo>/evals/plant.py ~/devflow-eval/shop-planted --mistakes
     In ~/devflow-eval/shop-planted/order-service, follow /prove for story SHOP-7, and /impact for this branch.
