@@ -10,7 +10,7 @@
     {
       "name": "devflow",
       "source": ".",
-      "description": "/story, /devflow-help, /impact, /prove, /intellij-inspect, /review-pr, /c4-docs and /setup-repo for Spring Boot services."
+      "description": "/story, /devflow-help, /impact, /prove, /intellij-inspect, /review-pr and /setup-repo for Spring Boot services."
     }
   ]
 }

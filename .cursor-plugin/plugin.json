@@ -1,7 +1,7 @@
 {
   "name": "devflow",
   "displayName": "DevFlow",
-  "version": "2.3.0",
+  "version": "2.2.0",
   "description": "Spring Boot API work in Cursor: agree on the contract and every edge case, build in slices you can follow and undo, prove it works, and see which other services a change affects.",
   "author": {
     "name": "Shauryapst"

@@ -11,7 +11,6 @@
 | check code that is already written | `/prove` |
 | run IntelliJ's inspections on uncommitted changes, or on chosen files | `/intellij-inspect`, `/intellij-inspect @OrderService.java` |
 | review someone's pull request | `/review-pr <number>` |
-| write or update the architecture docs (C4 diagrams) | `/c4-docs` |
 | see where you are, what is done and what is left | `/devflow-help` |
 | ask something, from any chat | `/devflow-help <question>` |
 | set up a repo, or change how DevFlow works in it | `/setup-repo` |
