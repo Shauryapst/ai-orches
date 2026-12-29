@@ -16,11 +16,11 @@ shows what would change. Then:
 ./install.sh
 ```
 
-Restart Cursor and type `/` in the Agent chat: `story`, `devflow-help`, `impact`, `prove`, `intellij-inspect`, `review-pr` and `setup-repo` are there.
+Restart Cursor and type `/` in the Agent chat: `story`, `devflow-help`, `impact`, `prove`, `intellij-inspect`, `review-pr`, `c4-docs` and `setup-repo` are there.
 
 | Puts | Where |
 | --- | --- |
-| 6 skills | `~/.cursor/skills/devflow/` |
+| 7 skills | `~/.cursor/skills/devflow/` |
 | 1 command | `~/.cursor/commands/intellij-inspect.md` |
 | 4 helpers | `~/.cursor/agents/devflow-*.md` |
 

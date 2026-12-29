@@ -88,6 +88,7 @@ The last column is the important one. The code was broken on purpose, and a test
 | `/prove` | "Is this ready?" Also for code you wrote by hand |
 | `/review-pr <number>` | Someone else's pull request, with the same checks |
 | `/intellij-inspect [files]` | IntelliJ's own inspections, on your uncommitted changes or the files you name. [How it works](#intellijs-inspections-in-cursor) |
+| `/c4-docs` | Architecture pages in the C4 model, with Mermaid diagrams, in `docs/architecture`. Run it again after a change: it updates only what moved |
 | `/setup-repo` | Once per service |
 
 ## Step in at any time

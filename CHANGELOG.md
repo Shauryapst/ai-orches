@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.3.0 — 2026-12-29
+
+**New command: `/c4-docs`.** Writes architecture pages in the C4 model for a Spring Boot repo: context, containers, components, key API flows and deployment, as Markdown with Mermaid diagrams in `docs/architecture`.
+
+- A script lists the facts with file and line. Config values that look like secrets are left out.
+- It asks once for what code cannot show, such as who calls the API. What nobody confirmed is marked `unconfirmed`.
+- A check finds broken evidence links, arrows without a label, and names that differ between pages.
+- Run again after a change, it edits only the pages the change touches, and never the team's own notes.
+- Not a step of any workflow: it runs when you type it, or ask for architecture docs.
+
+**Tested here:** the script, on the sample shop, and the diagrams in Mermaid 11. **Not tested yet:** real Cursor.
+
+**Upgrading:** `./install.sh`, then restart Cursor. If you unzipped `c4-docs` into `~/.cursor/skills` yourself, delete that copy, or it shows twice.
+
 ## 2.2.0 — 2026-12-27
 
 **`/intellij-inspect` works while IntelliJ is open.** It asks the open IntelliJ through its MCP server (2025.2 or later), and uses the command line only when IntelliJ is closed. You type the same.

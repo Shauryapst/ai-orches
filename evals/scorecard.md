@@ -9,7 +9,7 @@
 
 | Check | Result | Note |
 | --- | --- | --- |
-| A1 seven commands appear | | |
+| A1 eight commands appear | | |
 | A1b welcome is shown, nothing starts | | |
 | A1b what "Try in chat" puts in the box | | |
 | A1 four helpers start by name | | |

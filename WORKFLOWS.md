@@ -503,6 +503,6 @@ flowchart TD
 
 **When do I type `/impact` myself?** When you already know the change but have no story: "what if I rename this field?", "who uses this table?", or before you estimate a ticket. If you don't know what would change yet, start with `/story`.
 
-The others stand beside this: `/setup-repo` once per service, `/devflow-help` at any time from any chat, `/review-pr` for someone else's work, and `/prove` alone for code you wrote by hand.
+The others stand beside this: `/setup-repo` once per service, `/devflow-help` at any time from any chat, `/review-pr` for someone else's work, `/c4-docs` for the architecture pages, and `/prove` alone for code you wrote by hand.
 
 **Always true:** only your clear yes approves · "not run" is never called a pass · nothing runs against production · nothing is committed, pushed or posted unless you ask.
