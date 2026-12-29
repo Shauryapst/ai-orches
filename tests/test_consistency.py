@@ -69,6 +69,8 @@ def test_relative_links_resolve():
     for f in glob.glob(os.path.join(SET, "**", "*.md"), recursive=True):
         if "/original/" in f or "/tests/" in f:
             continue
+        if f.endswith("/c4-docs/references/templates.md"):
+            continue  # examples of links in the pages that the skill writes
         for m in re.finditer(r"\]\(([^)#\s]+)(#[^)]*)?\)", read(f)):
             t = m.group(1)
             if t.startswith(("http", "mailto")):
