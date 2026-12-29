@@ -1,0 +1,14 @@
+{
+  "name": "c4-docs",
+  "displayName": "C4 Docs",
+  "version": "1.0.0",
+  "description": "Writes and updates C4 architecture pages for Spring Boot repos: Markdown with Mermaid diagrams, each box linked to the code that proves it.",
+  "author": {
+    "name": "Shauryapst"
+  },
+  "homepage": "https://github.com/Shauryapst/ai-orches/tree/c4-docs/plugins/c4-docs",
+  "repository": "https://github.com/Shauryapst/ai-orches",
+  "keywords": ["c4", "architecture", "documentation", "mermaid", "spring-boot", "java"],
+  "category": "developer-tools",
+  "skills": "./skills/"
+}
