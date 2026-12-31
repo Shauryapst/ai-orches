@@ -62,7 +62,7 @@ Do not patch at once. Find out **what** is wrong:
 | **something nobody wrote down** | no case mentions it | a new case (and rule, marked with the user's words), approval, then as a new slice |
 | **the user's expectation** | the story or an approved answer says otherwise | show the sentence, politely, and ask which one counts |
 
-Then look around: which other case or slice used the same wrong idea? Run every case of the changed files again, not only the new one. Write one line in `## Decisions`: what was wrong, why it was not noticed. The second time for the same kind of mistake: [../../_shared/references/lesson-to-check.md](../../_shared/references/lesson-to-check.md).
+Then look around: which other case or slice used the same wrong idea? Run every case of the changed files again, not only the new one. Write one row in `## Learned`: what was wrong, why it was not noticed ([learn.md](learn.md)).
 
 ## "Why did you do this?"
 

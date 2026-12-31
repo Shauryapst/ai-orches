@@ -15,6 +15,7 @@ A helper knows nothing about this chat. Give it, in a few lines: the absolute re
 
 - `devflow-builder` and `devflow-checker` share the checkout: **one at a time**. The other two may run together.
 - `devflow-reviewer` must stay independent: the story and the code, never your opinion or your list of cases.
+- **Earlier lessons** go to `devflow-builder`, and to `devflow-reviewer` when it reads a diff: the lines under `## Earlier lessons` in `story.md`. Not when it lists cases: that list must be its own.
 - It asks a question → answer it from the story, or ask the user, then continue the same helper.
 - Read the result critically. "Done" without a test count or an output is not done.
 

@@ -57,6 +57,10 @@ Open a second chat and use `/devflow-help`. It only reads. Do not run `/story` f
 
 When a story is done, a few lines go into `docs/stories/LOG.md`, and it offers to remove `story.md` and `proof.md`. For stories from before: `/story tidy the finished stories`. It writes the missing entries, shows what would go, and waits for your yes. Want to keep the files? Write `Keep story.md and proof.md` under "Our way".
 
+## Does it learn?
+
+After every story it goes through what you, a reviewer or a test had to correct, and suggests where to keep it: a test, a check, a word or example in `AGENTS.md`, or a `Learned:` line in the log. Most things are not worth keeping, and it says so. The next story in the same code gets the lines that fit. `Corrected by the user: <n>` in the log shows whether it helps: that number should fall.
+
 ## Changing the flow
 
 | For | How |
@@ -84,6 +88,7 @@ Lines that work in "Our way": `Pace: approvals` · `Whole test suite first` · `
 | Gradle says "up to date" and does not run your test | nothing changed since it passed: add `--rerun` |
 | It forgot the rules halfway | long chats lose detail. Open a new one: `/story <ID>` |
 | The same mistake again | say so: `this is the second time`. It suggests a check that stops it for good |
+| Comments came after the story was finished | `/story learn from PR 42` |
 | DevFlow itself is unclear or wrong | write down what you typed and what happened, without company code, and report it in the DevFlow repo |
 
 ## What it costs

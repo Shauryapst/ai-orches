@@ -35,6 +35,8 @@ A tool that is "configured, no XML report yet": run it once and look again. Stil
 
 Offer it, it takes a few minutes: [references/past-mistakes.md](references/past-mistakes.md). It lists mistakes that happened here at least twice, and suggests a check for each. The team picks.
 
+**Lessons that got old:** `python3 "<story skill>/scripts/lessons.py" check "<repo root>"` (`<story skill>` is the `story` folder beside this one). It lists lessons and good examples whose file is gone or moved. For each, suggest the new name or delete the line. Also look through `AGENTS.md` for lines a check covers now. Show the list, change nothing without a yes.
+
 ## 5. Say what happened
 
 What was written, what was skipped and why, what the user still has to do, and which files to commit. Then: "Try `/impact` to see who uses this service, or `/story` with your next ticket."

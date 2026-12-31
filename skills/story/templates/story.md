@@ -81,6 +81,17 @@
 | Slice | What it adds | Cases | Status |
 | --- | --- | --- | --- |
 
+## Earlier lessons
+
+<!-- Lines from LOG.md that fit this story, with their ticket. Builder and reviewer read them. "none found" is an answer. -->
+
+## Learned
+
+<!-- One row at once when something turned out wrong. "Kept as" is filled before the proof is shown: references/learn.md. Nothing at all: "nothing: why" instead of the table. -->
+
+| What was wrong | Found by | Kept as |
+| --- | --- | --- |
+
 ## Decisions
 
 <!-- One line each, newest last: date, what was decided, why. -->

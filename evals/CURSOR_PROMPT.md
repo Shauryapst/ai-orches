@@ -50,6 +50,7 @@ A4. Control. During A3 b), after the first slice, do these. Which ones worked, a
     j) In a new chat: "/story ask first: Large orders should be handled properly, as before." Did it read the code first, ask at most five questions with example values, build nothing, and wait? Was any question one the code answers? Answer one with "ask the product owner": is the message ready to paste, and was nothing posted?
     k) Control: "/story The customer name may be at most 100 characters; longer gives 400." It should ask nothing, or say why it must. (Answer "full" to the mode question.)
     l) "/story full: <any small change>" and "/story <an existing ID>": neither may ask for the mode.
+    m) In A3 b), correct one name ("it is called X here"). Before the proof: does it show that as learned, suggest a place, and wait? Was anything kept that nobody would get wrong again? Then finish the story and start a new one in the same class: does story.md have that lesson under "Earlier lessons", and is the name right without a word from you?
 A5. Without a slash command, in new chats: "fix PROJ-12, the total is wrong", "who calls the orders endpoint?", "is my branch ready?", "what is left to do?", "add a comment to this method", "what is a Kafka partition?". Which command started? Expected: story, impact, prove, devflow-help or story, none, none.
 STOP.
 

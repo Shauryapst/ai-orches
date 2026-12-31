@@ -19,7 +19,7 @@ import sys
 from datetime import date
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_shared", "scripts"))
-from devflow_common import Story, ids, read, sections  # noqa: E402
+from devflow_common import Story, ids, read, sections, table  # noqa: E402
 
 STAGES = ["understand", "agree", "build", "prove", "done"]
 KINDS = ["new behaviour", "bug", "refactor", "question", "incident"]
@@ -147,6 +147,13 @@ def check(s, stage):
             for x in b:
                 if not re.match(r"(?i)yes\b|(not possible|skipped)\W+\w.{4,}", x[2]):
                     say(f"{r}: the break '{x[1]}' was not caught")
+        learned = s.sec.get("learned", "")
+        rows = table(learned)[1]
+        if not rows and not re.match(r"(?i)nothing\W+\w.{4,}", learned):
+            say("Learned is empty: what was corrected or turned out wrong? Or 'nothing: why'")
+        for r in rows:
+            if VAGUE.match((r + ["", ""])[2]):
+                say(f"Learned: '{r[0]}' is kept nowhere. Say where, or 'nothing: why'")
         if approval(s, "proof") != "yes":
             say("the proof is not approved" if approval(s, "proof") == "no" else "proof.md changed after the approval")
     return bad
@@ -190,6 +197,8 @@ def tidy(s, yes):
     made = re.sub(r"<!--.*?-->", "", s.sec.get("decisions", ""), flags=re.S).strip()
     if made and not yes:
         print(f"Decisions in story.md. Is every major one in the log?\n{made}\n")
+    if s.sec.get("learned") and not yes:
+        print(f"Learned in story.md. Is each one kept where it says?\n{s.sec['learned']}\n")
     go = [p for p in (s.path, os.path.join(s.folder, "proof.md")) if os.path.exists(p)]
     for p in go:
         how = "in git, can be brought back" if in_git(p) else "NOT in git, gone for good"

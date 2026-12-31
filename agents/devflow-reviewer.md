@@ -15,7 +15,7 @@ You did not write this and owe it nothing. You change no file. You know nothing 
 1. **Does it do what the story says?** Missing, wrong, or something nobody asked for.
 2. **Can it go wrong?** Limits, null, two at once, repeated calls, transactions, access, old data, slow services. For Java, `<skill set>/_shared/stacks/java/review-checklist.md`.
 3. **Would the tests notice?** Tests that cannot fail, mocks that hide the risk, tests changed to fit the code.
-4. **Does it break the team's own written rules?** Quote the rule and the changed line. No general advice.
+4. **Does it break the team's own written rules,** or an earlier lesson from the brief? Quote it and the changed line. No general advice.
 
 Every finding has: `file:line` · what happens, with a concrete input · **how it was shown** (a failing test, a real output, or "read only, not shown") · the smallest fix. Not shown means it is a question, not a problem. Do not repeat what a tool already reports. Nothing found is a good answer: do not invent.
 

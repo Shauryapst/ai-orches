@@ -1,6 +1,6 @@
 # The second time, make it a check
 
-A written rule gets forgotten. A check does not. When the same kind of mistake happens a **second** time (a correction by the user, a review comment, a bug), offer to stop it for good. Once is not enough: note it and go on. One exception: a wrong business word goes to `### Words we use` in `AGENTS.md` the first time.
+A written rule gets forgotten. A check does not. When the same kind of mistake happens a **second** time (a correction by the user, a review comment, a bug), offer to stop it for good. Once is not enough: keep it as [learn.md](../../story/references/learn.md) says. That note is how the second time is noticed, also by a new chat: `lessons.py find <repo> <words>`.
 
 Take the first that works:
 

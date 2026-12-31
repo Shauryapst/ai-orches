@@ -54,7 +54,9 @@ flowchart TD
     F -- "next" --> E
     F -- "this is wrong / clarify" --> E
     F -- "last slice done" --> R["Fresh eyes: can a<br/>teammate read it?"] --> G["Prove: all checks, real run,<br/>break the code on purpose"]
-    G --> H["You: does the proof<br/>convince you?"]
+    G --> L["Learn: what was corrected,<br/>and where to keep it"]
+    L --> H["You: does the proof convince you?<br/>Which lessons stay?"]
+    L -.-> N["The next story<br/>gets what fits"]
     H -- "no" --> E
     H -- "approved" --> I["Commit or pull request,<br/>only if you ask"]
     classDef you fill:#ffe08a,stroke:#b8860b,color:#000

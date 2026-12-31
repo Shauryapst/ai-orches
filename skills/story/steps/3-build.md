@@ -13,7 +13,7 @@ Before the first slice: `Status: build`, and `story_check.py check docs/stories/
 3. **Write the clearest code** that makes them pass: [readable-code.md](../../_shared/stacks/java/readable-code.md). Follow the conventions next to it, not its mistakes. Business words are looked up, not invented.
 4. **Fast checks**: compile, this slice's tests, Checkstyle and PMD if the build has them, then
    `python3 "<prove skill>/scripts/quality_check.py" . --base <base>`. Fix what this change added. Leave old problems alone.
-5. **Readability pass, in the last slice only:** `devflow-reviewer` reads the diff of the whole story, new files included. Give it the diff and one good example, not the story or your opinion. The builder fixes the findings: no change in behaviour, no change to what a test expects. Then run step 4 and the tests again. You disagree with a finding → show it to the user, do not drop it silently.
+5. **Readability pass, in the last slice only:** `devflow-reviewer` reads the diff of the whole story, new files included. Give it the diff and one good example, not the story or your opinion. Lessons from `## Earlier lessons` go with it. The builder fixes the findings: no change in behaviour, no change to what a test expects. Then run step 4 and the tests again. You disagree with a finding → show it to the user, do not drop it silently.
 6. **Save** with `S save D <slice>`. It refuses while a case has no passing test. It makes a save point to go back to (no commit) and prints the facts.
 
 ## The report, after every slice
@@ -44,6 +44,8 @@ Each test names its case, so it can be found later: `@DisplayName("<ID> C3 exact
 
 Something new and unrelated: write one line in `## Decisions` as a follow-up. Do not build it.
 
-**The user corrects a name or a comment:** fix it everywhere in this change. For a business word, offer one line under `### Words we use` in `AGENTS.md` at once: it needs no second time.
+**Something turned out wrong,** by whoever found it: one row in `## Learned` at once ([../references/learn.md](../references/learn.md)), then go on.
+
+**The user corrects a name or a comment:** fix it everywhere in this change, not only where they saw it.
 
 **The user corrects you:** [../references/stepping-in.md](../references/stepping-in.md), before you change anything.

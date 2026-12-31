@@ -44,6 +44,8 @@
 | A4k clear ticket: no needless question | | |
 | A3 asks for the mode before new work | | |
 | A4l does not ask when named or resumed | | |
+| A4m a correction is kept, in a fitting place | | |
+| A4m the next story uses it without being told | | |
 | A5 right command from plain words | of 6 | |
 
 ## B. Real services, read-only

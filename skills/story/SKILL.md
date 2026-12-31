@@ -13,10 +13,11 @@ Motto: **spec the edge, test the behaviour, let tools guard the shape, run it to
 
 - **`/story` with nothing after it, "where was I", "what is next":** run `python3 "<this skill>/scripts/slices.py" where <repo>`, show it as printed, and offer to continue. In a repo without stories it prints a welcome: show that, start nothing, and wait for the user's request. A number the user picks counts as saying that line, but never as an approval.
 - **`/story <ID>` and its `story.md` exists:** read it, say in one line where it stands, and carry on from `Next`. The file is the memory; a new chat loses nothing.
-- **"The requirement changed":** update the story table first, then rules, cases and slices. Show old → new, and ask for approval again.
+- **"The requirement changed":** update the story table first, then rules, cases and slices. Show old → new, ask for approval again.
 - **"Test-first: <rule or class>"**, or "with TDD" for one small piece: [recipes/test-first.md](recipes/test-first.md).
 - **"Ask first"**, or "this ticket is not clear": step 1 and its [questions](recipes/ask-first.md), then wait.
 - **"Only the cases":** steps 1 and 2 up to the case list and the edge cases, then stop. Nothing is built.
+- **"Learn from PR 42"**, or review comments on a finished story: [references/learn.md](references/learn.md). **"Tidy the finished stories":** [references/log.md](references/log.md).
 - **Read `### Our way`** in `AGENTS.md`: the team's changes to this flow win over these files, except for the three fixed rules below.
 - **Anything else is new work: ask for the mode** (below). First time on this machine → ask about models once ([../_shared/references/agents.md](../_shared/references/agents.md)). No `## DevFlow` section in `AGENTS.md` → find the commands yourself this time and suggest `/setup-repo`.
 
@@ -41,7 +42,7 @@ Write it to `Mode` in `story.md`. The kind (bug, refactor, ...) you still find y
 | 1 Understand | [steps/1-understand.md](steps/1-understand.md), then the recipe | **the story is not clear: [ask first](recipes/ask-first.md)**, or it is too big |
 | 2 Agree | [steps/2-agree.md](steps/2-agree.md) | **always, for a normal story: contract and edge cases** |
 | 3 Build | [steps/3-build.md](steps/3-build.md) | **after every slice, with a report** (the pace can be changed), or a decision is needed |
-| 4 Prove, 5 Hand over | [steps/4-hand-over.md](steps/4-hand-over.md) | **always: the proof** |
+| 4 Prove, 5 Learn, 6 Hand over | [steps/4-hand-over.md](steps/4-hand-over.md) | **always: the proof, with what was learned** |
 
 | Kind | Recipe | Different from the full route |
 | --- | --- | --- |
@@ -68,5 +69,5 @@ The user may write anything at any moment, in their own words. **A message in th
 - **Never commit, push, open a pull request or post anything** unless the user asks for it.
 - **Never weaken a test, a check or a gate** to get to green.
 - **Say what is true:** "not run" when it was not run, "I assumed" when you did.
-- **Before a helper starts,** say in one line what it does now and roughly what comes back, so nobody wonders what is happening.
-- **Plain words.** Short sentences, the result first, no internal step names. The user should know in ten seconds what happened and what you need from them.
+- **Before a helper starts,** say in one line what it does and what comes back.
+- **Plain words.** Short sentences, the result first, no internal step names.

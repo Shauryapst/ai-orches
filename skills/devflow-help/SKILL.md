@@ -21,7 +21,7 @@ Give the answer first, in plain words, then where it comes from (file and line).
 | What did a slice change? | `slices.py show D 2` (with `--diff` for the code) |
 | What happens if I go back? | `slices.py back D 2`, without `--yes`: it only shows |
 | What would change if I clarify this? | `slices.py touches D "C3 R1"` |
-| Why was it decided like this? | `Decisions` and `Log` in `story.md`; for a finished story search `LOG.md` beside the story folders, then `git log` |
+| Why was it decided like this? | `Decisions` and `Log` in `story.md`; for a finished story `lessons.py find <repo> <words>`, then `git log` |
 | How does this code work? | read it; for other services, [the impact skill](../impact/SKILL.md) |
 | Is this correct? | compare the code with the case and the rule, and say what you see. Not sure → name the test that would show it |
 | Which command do I use, how do I change the flow, something went wrong | [references/guide.md](references/guide.md) |

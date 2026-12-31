@@ -117,6 +117,14 @@ A question gets an answer and changes nothing. A correction gets a failing test 
 
 `story.md` and `proof.md` are for the time you work on a story. When it is done, one short entry in `docs/stories/LOG.md` replaces them (one per story, not per commit, with every major decision), and with your yes the two files go. Agents search that log before new work, instead of reading old stories. It keeps the newest 30; older ones move to a file per year.
 
+## Each story makes the next one easier
+
+```text
+build → something is corrected → kept where it stops the repeat → the next story gets it
+```
+
+Before you approve the proof, it shows what was learned and where it would keep it: a test, a check in your build, a word or example in `AGENTS.md`, or a line in the log. You choose. When new work touches the same code, builder and reviewer get the lines that fit. A second time for the same mistake becomes a check. `/setup-repo` lists lessons whose code is gone.
+
 ## You stay in control
 
 | You think | Do this |

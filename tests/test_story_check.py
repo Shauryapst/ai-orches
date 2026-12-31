@@ -31,6 +31,7 @@ def page(**change):
         "Second list": "Nothing new",
         "Impact": "none found, 0 unresolved",
         "Questions": "| Q | Question | Answer | Blocking |\n| --- | --- | --- | --- |",
+        "Learned": "nothing: it went as agreed",
         "Slices": "| Slice | adds | Cases | Status |\n| --- | --- | --- | --- |\n| 1 | a | C1-C2 | todo |",
     }
     s.update({k.replace("_", " "): v for k, v in change.items()})
@@ -179,3 +180,11 @@ def test_tidy_shows_the_decisions_and_takes_a_long_entry(tmp_path):
     code, o = py("story/scripts/story_check.py", "tidy", d)
     assert code == 0 and "a status, not a flag" in o and "hint" not in o
     assert py("story/scripts/story_check.py", "tidy", d, "--yes")[0] == 0 and not d.exists()
+
+
+@pytest.mark.parametrize("learned,ok", [("", False), ("nothing", False), ("nothing: it went as agreed", True),
+                                        ("| What | By | Kept as |\n| --- | --- | --- |\n| the name | user | |", False),
+                                        ("| What | By | Kept as |\n| --- | --- | --- |\n| the name | user | Words we use |", True)])
+def test_a_story_ends_only_when_each_lesson_has_a_place(tmp_path, learned, ok):
+    assert ("Learned" not in check(tmp_path, page(Learned=learned), "done")[1]) == ok
+    assert "Learned" not in check(tmp_path, page(Learned=learned), "prove")[1], "it does not stop the proof"

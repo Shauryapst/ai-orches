@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.4.0 — 2026-12-31
+
+**Each story makes the next one easier.** `/story` has a Learn step, between the proof and the hand-over.
+
+- **Kept at once:** a correction by you, a reviewer or a test becomes a row in `story.md`, so a new chat does not lose it. A story cannot be finished while a row has no place, or `nothing: why`.
+- **In the place that stops the repeat:** a test, a check in the build, a word, example or line in `AGENTS.md`, or a `Learned:` line in the log. You approve what goes into `AGENTS.md` or the build. Most things are not worth keeping.
+- **Passed on:** `lessons.py find` searches the whole log, older years included. What fits goes to the builder and the reviewer.
+- **The second time is noticed.** That rule existed, but nothing remembered the first time.
+- **Old lessons go:** `/setup-repo` lists those whose file is gone or moved.
+- **Is it working?** Each log entry counts your corrections. The number should fall.
+- `/story learn from PR 42` for comments that come later.
+
+**Tested here:** the scripts. **Not tested yet:** whether it learns the right things, in real Cursor (eval A4m).
+
+**Upgrading:** `./install.sh`, then restart Cursor. A story you are in the middle of needs a `## Learned` section before it can be finished; the check says so.
+
 ## 2.3.0 — 2026-12-31
 
 **`/story` asks first when the ticket is not clear.** It checks every story for doubts that would change the result, bugs and small changes included, and stops when it finds one. `/story ask first: <ticket>` makes it always stop and wait.

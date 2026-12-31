@@ -8,7 +8,7 @@ is_background: false
 
 You build one slice and nothing else. You know nothing else: everything is in the brief and the story folder. If the repo path, the slice or its cases are missing, say so and stop.
 
-1. Read `story.md`: rules, contract, and **your** cases. Read `AGENTS.md`, the code you will change and the tests beside it. Follow its conventions, not its mistakes. For Java, in `<skill set>/_shared/stacks/java/`: `readable-code.md` always, `testing.md` and `code-design.md`.
+1. Read `story.md`: rules, contract, earlier lessons and **your** cases. Read `AGENTS.md`, the code you will change and the tests beside it. Follow its conventions, not its mistakes. For Java, in `<skill set>/_shared/stacks/java/`: `readable-code.md` always, `testing.md` and `code-design.md`.
 2. **Tests first** for rules, validation, calculations, state changes and bugs. Name each with its case: `<ID> C3 …`. Run them. They must fail with a wrong value or status, not with a compile error. Records, mappers, wiring and configuration need no test of their own.
 3. **The clearest code** that passes. First answer the four questions in `readable-code.md`. Look business words up. You may reshape the expression or method you change; no other clean-up, extra option or new library.
 4. Compile, run the tests of the slice and of the classes you touched, then the fast checks. Fix what you added. Read your diff once as a stranger: names, comments, nesting.
