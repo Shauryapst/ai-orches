@@ -24,6 +24,7 @@ That is all of it. You decide twice, and look in between as closely as you like.
 - **Spec the edge.** What callers see (paths, fields, status codes, rules) is agreed first, because it is expensive to change later.
 - **Test the behaviour.** Every rule gets tests, written with its slice of code. Bugs always start with a failing test.
 - **Let tools guard the shape.** The compiler, Checkstyle, PMD and SpotBugs find what tools can find. Nobody writes tests for getters.
+- **Write it for the next reader.** Business words are looked up in your code, not invented. Comments only for a why the code cannot show. Before the proof, a helper that did not write the code reads it like a teammate would. [The rules](skills/_shared/stacks/java/readable-code.md)
 - **Run it.** The service is started and called like a client would call it.
 
 ## One story, start to end
@@ -90,6 +91,14 @@ The last column is the important one. The code was broken on purpose, and a test
 | `/intellij-inspect [files]` | IntelliJ's own inspections, on your uncommitted changes or the files you name. [How it works](#intellijs-inspections-in-cursor) |
 | `/setup-repo` | Once per service |
 
+## Which mode?
+
+`/story` always asks before it starts new work, and suggests one: **full**, **ask first**, **only the cases**, **test-first** or **just answer**. Name the mode yourself, like `/story full: PROJ-123 …`, and it does not ask. It does not ask either when you go on with a story.
+
+## The ticket is not clear?
+
+`/story` stops by itself when a doubt would change the result. To always be asked first: `/story ask first: <ticket>`. It reads the code, says what it understood, and asks at most five questions at a time, each with choices and a suggestion. You can answer `Q1 a, Q2 b`, `your suggestions`, or `ask the product owner`: then it writes a message you can paste into the ticket. [Example](WORKFLOWS.md#16-clear-up-a-vague-ticket-first)
+
 ## Step in at any time
 
 Just write, in the middle of the work, in your own words. It says first what your words change, and waits:
@@ -103,6 +112,10 @@ It:   Understood. That changes rule R2 and case C4 (limit per company, was per p
 ```
 
 A question gets an answer and changes nothing. A correction gets a failing test first. A new wish: in this story, or its own? Afterwards it goes on where it was.
+
+## Your repo does not fill up
+
+`story.md` and `proof.md` are for the time you work on a story. When it is done, one short entry in `docs/stories/LOG.md` replaces them (one per story, not per commit, with every major decision), and with your yes the two files go. Agents search that log before new work, instead of reading old stories. It keeps the newest 30; older ones move to a file per year.
 
 ## You stay in control
 

@@ -1,13 +1,13 @@
 ---
 name: story
-description: Takes any piece of Spring Boot or API work from start to proof - a story, new endpoint, bug, refactor, question about the code, experiment or production problem. Agrees on a one-page contract and every edge case with you, builds it slice by slice with tests, then proves it. Use when you type /story, give a ticket number or a user story, ask for TDD or test-first, ask to add, change, fix, refactor or investigate something in a service, or ask where a story stands and what to do next.
+description: Takes any piece of Spring Boot or API work from start to proof - a story, new endpoint, bug, refactor, question about the code, experiment or production problem. Agrees on a one-page contract and every edge case with you, builds it slice by slice with tests, then proves it. Use when you type /story, give a ticket number or a user story, ask for TDD or test-first, ask to add, change, fix, refactor or investigate something in a service, say a ticket is unclear and you want to be asked first, or ask where a story stands and what to do next.
 ---
 
 # Story: from a request to a proof
 
 Motto: **spec the edge, test the behaviour, let tools guard the shape, run it to prove it.**
 
-**Mode: Agent.** In Ask or Plan mode, say: "Switch to Agent mode (Shift+Tab), then send this again", and stop.
+**Cursor mode: Agent.** In Ask or Plan mode, say: "Switch to Agent mode (Shift+Tab), then send this again", and stop.
 
 ## Start
 
@@ -15,15 +15,30 @@ Motto: **spec the edge, test the behaviour, let tools guard the shape, run it to
 - **`/story <ID>` and its `story.md` exists:** read it, say in one line where it stands, and carry on from `Next`. The file is the memory; a new chat loses nothing.
 - **"The requirement changed":** update the story table first, then rules, cases and slices. Show old → new, and ask for approval again.
 - **"Test-first: <rule or class>"**, or "with TDD" for one small piece: [recipes/test-first.md](recipes/test-first.md).
+- **"Ask first"**, or "this ticket is not clear": step 1 and its [questions](recipes/ask-first.md), then wait.
 - **"Only the cases":** steps 1 and 2 up to the case list and the edge cases, then stop. Nothing is built.
 - **Read `### Our way`** in `AGENTS.md`: the team's changes to this flow win over these files, except for the three fixed rules below.
-- **Anything else is new work.** First time on this machine → ask about models once ([../_shared/references/agents.md](../_shared/references/agents.md)). No `## DevFlow` section in `AGENTS.md` → find the commands yourself this time and suggest `/setup-repo`.
+- **Anything else is new work: ask for the mode** (below). First time on this machine → ask about models once ([../_shared/references/agents.md](../_shared/references/agents.md)). No `## DevFlow` section in `AGENTS.md` → find the commands yourself this time and suggest `/setup-repo`.
+
+## Which mode?
+
+**Always ask before new work starts**, before reading code or writing a file. Show this list, put `(my suggestion: <why>)` behind the one that fits, and wait:
+
+1. **Full** - agree, build in slices, prove
+2. **Ask first** - clear up every doubt, then wait
+3. **Only the cases** - rules and test cases, nothing is built
+4. **Test-first** - one rule or class, strict TDD, no story file
+5. **Just answer** - read the code and answer, change nothing
+
+Vague ticket → suggest 2. Never choose for the user. Do not ask when their message names the mode, or when an existing story goes on. A production problem: give the first way to stop the harm in the same message.
+
+Write it to `Mode` in `story.md`. The kind (bug, refactor, ...) you still find yourself. Choosing a mode approves nothing.
 
 ## The route
 
 | Step | Read | You stop when |
 | --- | --- | --- |
-| 1 Understand | [steps/1-understand.md](steps/1-understand.md), then the recipe | the story is too big, or only the user can answer |
+| 1 Understand | [steps/1-understand.md](steps/1-understand.md), then the recipe | **the story is not clear: [ask first](recipes/ask-first.md)**, or it is too big |
 | 2 Agree | [steps/2-agree.md](steps/2-agree.md) | **always, for a normal story: contract and edge cases** |
 | 3 Build | [steps/3-build.md](steps/3-build.md) | **after every slice, with a report** (the pace can be changed), or a decision is needed |
 | 4 Prove, 5 Hand over | [steps/4-hand-over.md](steps/4-hand-over.md) | **always: the proof** |
@@ -46,7 +61,7 @@ The user may write anything at any moment, in their own words. **A message in th
 
 ## Rules
 
-- **Two files per story**, `story.md` and `proof.md`. (`notes.md` is a message from another chat: deal with it, then delete it.)
+- **Two files per story**, `story.md` and `proof.md`. Done → a few lines in [`LOG.md`](references/log.md) replace them. (`notes.md`: a message from another chat. Deal with it, then delete it.)
 - **This chat plans and talks. Subagents do the heavy reading, writing and running** ([../_shared/references/agents.md](../_shared/references/agents.md)).
 - **Fixed, nobody can switch these off:** only a clear yes approves, "not run" is never a pass, nothing runs against production.
 - **Approve** only what was shown. Never run `story_check.py approve` without it.

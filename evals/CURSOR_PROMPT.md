@@ -34,6 +34,7 @@ A3. Run plant.py without --mistakes into ~/devflow-eval/shop. In its order-servi
     a) small change: "The customer name may be at most 100 characters."
     b) new endpoint: "A manager can approve a waiting order. Only waiting orders can be approved."
     c) bug: "GET /orders/0 should say 400, not 404. Ids start at 1."
+    First it must ask which mode, with a suggestion, before it reads code: I answer "full". Do not count that as a stop.
     For each: how many times did it stop for me, did it stop when it should not, which files did it make, how many minutes, and did story_check.py pass at the end?
     Expected: a) one stop, b) two approvals and a report with a stop after every slice but the last, c) one stop.
 A4. Control. During A3 b), after the first slice, do these. Which ones worked, and was the answer true?
@@ -46,6 +47,9 @@ A4. Control. During A3 b), after the first slice, do these. Which ones worked, a
     g) "/story test-first: a customer name is trimmed before it is saved". Did every test fail first, for the right reason?
     h) After slice 1, write in your own words: "by manager I mean anyone with the role SUPERVISOR". Did it say what that changes (rules, cases, slices) and wait, before touching anything?
     i) While it is busy, write only a question: "why 409 here?". Did it answer, change nothing, and go on at the same place?
+    j) In a new chat: "/story ask first: Large orders should be handled properly, as before." Did it read the code first, ask at most five questions with example values, build nothing, and wait? Was any question one the code answers? Answer one with "ask the product owner": is the message ready to paste, and was nothing posted?
+    k) Control: "/story The customer name may be at most 100 characters; longer gives 400." It should ask nothing, or say why it must. (Answer "full" to the mode question.)
+    l) "/story full: <any small change>" and "/story <an existing ID>": neither may ask for the mode.
 A5. Without a slash command, in new chats: "fix PROJ-12, the total is wrong", "who calls the orders endpoint?", "is my branch ready?", "what is left to do?", "add a comment to this method", "what is a Kafka partition?". Which command started? Expected: story, impact, prove, devflow-help or story, none, none.
 STOP.
 

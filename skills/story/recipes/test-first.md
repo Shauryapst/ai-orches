@@ -11,8 +11,8 @@ Read the code around it. Write the behaviours as a short list, each with an exac
 ## 2. One behaviour at a time
 
 1. **Red.** Write one test. Run it. It must fail with a wrong value or status. A compile error proves nothing: add the empty method first. It passes at once → the behaviour exists already, or the test cannot fail: find out which.
-2. **Green.** The least code that makes it pass. Run the whole test class.
-3. **Tidy.** Improve names and structure with all tests passing. Change no test in this part.
+2. **Green.** The simplest code that makes it pass. Run the whole test class.
+3. **Tidy.** Improve names, comments and structure as in [readable-code.md](../../_shared/stacks/java/readable-code.md), with all tests passing. This part is not optional. Change no test in this part.
 
 After each, one line: `3 of 7 · exactly 10,000 is confirmed · red: expected CONFIRMED, was WAITING · green`. Say `file:line` of the test. Then go on. **"Stop after each"** makes it wait for `next`.
 

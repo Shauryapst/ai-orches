@@ -46,6 +46,10 @@ Use after checking the change against its story. Report only what applies to the
 - H2 standing in for vendor-specific SQL that production runs on another database.
 - A test changed in the same diff as the code it guards, making it weaker.
 
+## Can a teammate read it?
+
+Names, comments and shape: [readable-code.md](readable-code.md). Every finding comes with the better version.
+
 ## How serious
 
-Blocking: a wrong result, data loss, a security hole, a broken or edited migration, a write path outside a transaction, an unmapped exception that turns into a 500, N+1 or a missing timeout on a hot path. Everything else is non-blocking.
+Blocking: a wrong result, data loss, a security hole, a broken or edited migration, a write path outside a transaction, an unmapped exception that turns into a 500, N+1 or a missing timeout on a hot path. Everything else is non-blocking in someone else's pull request. In your own work, readability findings are fixed before the proof, or the user says why not: non-blocking does not mean optional there.

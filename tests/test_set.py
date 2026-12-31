@@ -141,3 +141,9 @@ def test_dry_run_changes_nothing(tmp_path):
     before = sorted(home.rglob("*"))
     code, _ = run([ROOT / "install.sh", "--dry-run"], CURSOR_HOME=str(home), HOME=str(tmp_path))
     assert code == 0 and sorted(home.rglob("*")) == before
+
+
+def test_builder_and_reviewer_share_the_readability_rules():
+    assert (SKILLS / "_shared/stacks/java/readable-code.md").exists()
+    for n in ("devflow-builder", "devflow-reviewer"):
+        assert "readable-code.md" in (ROOT / "agents" / (n + ".md")).read_text(), n

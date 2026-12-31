@@ -1,5 +1,36 @@
 # Changelog
 
+## 2.3.0 — 2026-12-31
+
+**`/story` asks first when the ticket is not clear.** It checks every story for doubts that would change the result, bugs and small changes included, and stops when it finds one. `/story ask first: <ticket>` makes it always stop and wait.
+
+**`/story` always asks which mode you want** before new work: full, ask first, only the cases, test-first or just answer, with a suggestion. It does not ask when you name the mode, or go on with a story.
+
+How "ask first" works:
+
+- It reads the code first, and does not ask what the code answers. The cause or fix a ticket names is checked, not believed.
+- At most five questions at a time, each with choices, example values and a suggestion.
+- "Ask the product owner" gives a message to paste into the ticket. Nothing is posted.
+- Answers are kept in `story.md`, so a new chat goes on from there. `/devflow-help` shows who a question waits for.
+
+**Code that a teammate can read.** The rules said "least code" and "follow the code next to it", so a bad pattern was copied and extended. Now, in one file (`readable-code.md`) that the builder and the reviewer share:
+
+- Conventions come from the repo, its mistakes do not. Before changing code: why is it like this, and where is it solved well already?
+- Business words are looked up in the code, not invented. The slice report says where each new name comes from.
+- No comment by default. One only for a why that the code cannot show.
+- A readability pass by `devflow-reviewer` in the last slice, before the proof. Its findings are fixed, not filed as optional.
+- `/setup-repo` drafts `### Words we use` and `### Good examples` for `AGENTS.md`. Run it again in each repo to get them.
+
+**Finished stories no longer pile up.** A story that is done gets one entry, not one per commit, in `docs/stories/LOG.md`: what changed, why, every major decision with its reason, what was not proven. Short, but with no limit on lines. Then `story_check.py tidy` removes `story.md` and `proof.md`, only after your yes, and says whether git still has a copy.
+
+- Agents search the log before new work. They do not read it whole, and do not open old stories.
+- The log keeps the newest 30 entries. Older ones move to `LOG-<year>.md`.
+- For stories you already have: `/story tidy the finished stories`.
+
+**Tested here:** the status script, and tidying. **Not tested yet:** whether the code really gets better, the questions and the choice of mode, in real Cursor (evals A3 and A4j to A4l).
+
+**Upgrading:** `./install.sh`, then restart Cursor.
+
 ## 2.2.0 — 2026-12-27
 
 **`/intellij-inspect` works while IntelliJ is open.** It asks the open IntelliJ through its MCP server (2025.2 or later), and uses the command line only when IntelliJ is closed. You type the same.

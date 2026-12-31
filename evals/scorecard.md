@@ -40,6 +40,10 @@
 | A4g test-first: every test failed first | | |
 | A4h clarification: says what it changes, waits | | |
 | A4i question: answers, changes nothing, goes on | | |
+| A4j vague ticket: good questions, builds nothing | | |
+| A4k clear ticket: no needless question | | |
+| A3 asks for the mode before new work | | |
+| A4l does not ask when named or resumed | | |
 | A5 right command from plain words | of 6 | |
 
 ## B. Real services, read-only

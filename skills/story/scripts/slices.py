@@ -252,7 +252,8 @@ def where(repo, only):
         print("\n".join(f"- {x[0]} {x[1]}" for x in done) or "- nothing yet")
         print("Left:\n" + ("\n".join(f"- {x[0]} {x[1]}" + (f"  ({x[3]})" if x[3].lower() not in ("", "todo") else "") for x in left) or "- nothing"))
     open_q = [q for q in s.questions if VAGUE.match(q[2]) and not re.match(r"(?i)not blocking", q[3] if len(q) > 3 else "")]
-    wait, can = [f"{q[0]}: {q[1]}" for q in open_q], []
+    asked = [(q, re.search(r"(?i)waiting for .+", q[3] if len(q) > 3 else "")) for q in open_q]
+    wait, can = [f"{q[0]}: {q[1]}" + (f" ({m.group(0)})" if m else "") for q, m in asked], []
     changed = approval(s, "contract") == "changed"
     assumed = [r[0] for r in s.rules if re.match(r"(?i)assumed", r[2]) and "confirmed" not in r[2].lower()]
     if assumed:
@@ -272,13 +273,15 @@ def where(repo, only):
         print("\nNotes left for the building chat:\n" + notes)
     if open_q:
         can.append((f"{open_q[0][0]}: <your answer>", "answer the question"))
+        if st == "understand":
+            can += [("your suggestions", "take the suggested answers"), ("ask the product owner", "a message to paste into the ticket"), ("just start", "it says the risk first, then assumes")]
     if st == "agree" or changed:
         can += [("approved", "the page is right"), ("<case> should be …", "correct it")]
     if st == "build" and not w and not changed:
         can.append(("next", f"slice {left[0][0]}: {left[0][1]}" if left else "prove it"))
     if st == "prove":
         can += [("approved", "the proof convinces you")] if s.proof else [("next", "finish the proof")]
-    if st == "understand":
+    if st == "understand" and not open_q:
         can.append(("next", "agree on the contract and the cases"))
     if done or w:
         c = next((c for c in s.cases), None)

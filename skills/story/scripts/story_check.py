@@ -3,6 +3,7 @@
 
   story_check.py check <story folder> [--for agree|build|prove|done]   default: the stage its status names
   story_check.py approve <story folder> contract|proof                 only after the user approved it in chat
+  story_check.py tidy <story folder> [--yes]                           a finished story: LOG.md keeps it, the big files go
   story_check.py status <repo>                                         every story and what it waits for
 
 An approval stores a fingerprint of what was approved. Change the rules, contract, edge cases or cases
@@ -13,6 +14,7 @@ import glob
 import hashlib
 import os
 import re
+import subprocess
 import sys
 from datetime import date
 
@@ -25,6 +27,7 @@ KINDS = ["new behaviour", "bug", "refactor", "question", "incident"]
 GRID = ["Input", "Limits", "Not found", "Duplicate", "Access", "Wrong state", "Two at once", "Lists", "Dates",
         "Money", "Other service", "Events", "Old data"]
 APPROVED = ["rules", "contract", "edge cases", "cases"]
+LOG_KEEP = 30  # entries in LOG.md; older ones move to a file per year
 VAGUE = re.compile(r"^\W*(n/?a|not applicable|none|-|–|\?|tbd|todo)?\W*$", re.I)
 
 
@@ -159,6 +162,57 @@ def approve(s, what):
     print(line[2:])
 
 
+def log_parts(text):
+    """(what stands above the first entry, [entries, newest first])"""
+    head, *rest = re.split(r"(?m)^(?=## )", text)
+    return head, [r.strip() for r in rest]
+
+
+def in_git(path):
+    """True when the last commit holds exactly this file"""
+    def git(*a):
+        return subprocess.run(["git", "-C", os.path.dirname(path), *a, "--", os.path.basename(path)], capture_output=True, text=True)
+    return git("ls-files", "--error-unmatch").returncode == 0 and git("diff", "--quiet", "HEAD").returncode == 0
+
+
+def tidy(s, yes):
+    """Without --yes nothing changes. Only story.md and proof.md go, and only when the log has its entry."""
+    if s.meta.get("status", "").lower() != "done":
+        sys.exit(f"{s.id} is not done: its story.md is still the memory")
+    log = os.path.join(os.path.dirname(s.folder), "LOG.md")
+    head, entries = log_parts(read(log))
+    mine = [e for e in entries if e.split()[1:2] == [s.id]]
+    if len(mine) != 1:
+        sys.exit(f"{len(mine)} entries for {s.id} in {log}: there must be exactly one, '## {s.id} · <date> · <what changed>'")
+    size = sum(bool(x.strip()) for x in mine[0].splitlines())
+    if size < 3:
+        sys.exit(f"the entry for {s.id} says too little: what changed, why, and every major decision")
+    made = re.sub(r"<!--.*?-->", "", s.sec.get("decisions", ""), flags=re.S).strip()
+    if made and not yes:
+        print(f"Decisions in story.md. Is every major one in the log?\n{made}\n")
+    go = [p for p in (s.path, os.path.join(s.folder, "proof.md")) if os.path.exists(p)]
+    for p in go:
+        how = "in git, can be brought back" if in_git(p) else "NOT in git, gone for good"
+        print(f"{'removed' if yes else 'would remove'}: {os.path.relpath(p, os.path.dirname(s.folder))} ({how})")
+        if yes:
+            os.remove(p)
+    rest = sorted(set(os.listdir(s.folder)) - {os.path.basename(p) for p in go})
+    if rest:
+        print("stays: " + ", ".join(rest))
+    elif yes:
+        os.rmdir(s.folder)
+    if yes and len(entries) > LOG_KEEP:
+        for e in reversed(entries[LOG_KEEP:]):
+            m = re.search(r"\b(20\d\d)-\d\d-\d\d\b", e.splitlines()[0])
+            old = os.path.join(os.path.dirname(log), f"LOG-{m.group(1) if m else 'older'}.md")
+            top, was = log_parts(read(old))
+            with open(old, "w", encoding="utf-8") as f:
+                f.write((top.strip() or "# Older stories") + "\n\n" + "\n\n".join([e, *was]) + "\n")
+        with open(log, "w", encoding="utf-8") as f:
+            f.write(head.strip() + "\n\n" + "\n\n".join(entries[:LOG_KEEP]) + "\n")
+        print(f"LOG.md keeps the newest {LOG_KEEP}, {len(entries) - LOG_KEEP} moved to LOG-<year>.md")
+
+
 def status(repo):
     found = sorted(p for d in ("docs", "local-docs") for p in glob.glob(os.path.join(repo, d, "stories", "*", "story.md")))
     if not found:
@@ -179,14 +233,17 @@ def status(repo):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("check", "approve", "status"))
+    ap.add_argument("command", choices=("check", "approve", "tidy", "status"))
     ap.add_argument("path")
     ap.add_argument("what", nargs="?", choices=("contract", "proof"))
     ap.add_argument("--for", dest="stage", choices=STAGES)
+    ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
     if a.command == "status":
         return status(a.path)
     s = Story(a.path)
+    if a.command == "tidy":
+        return tidy(s, a.yes)
     if a.command == "approve":
         if not a.what:
             sys.exit("approve what? contract or proof")

@@ -9,6 +9,7 @@ In the pictures, **yellow boxes are you**. Everything else runs by itself.
 | I want to … | Type | You decide |
 | --- | --- | --- |
 | [build a story](#1-build-a-story) | `/story PROJ-123 <text>` | the page, then the proof |
+| [be asked first, the ticket is vague](#16-clear-up-a-vague-ticket-first) | `/story ask first: <story>` | the answers |
 | [make a small change](#2-make-a-small-change) | `/story <change>` | the proof |
 | [fix a bug](#3-fix-a-bug) | `/story <what goes wrong>` | the proof |
 | [clean up code](#4-clean-up-code) | `/story refactor <what>` | the steps, then the proof |
@@ -26,6 +27,18 @@ In the pictures, **yellow boxes are you**. Everything else runs by itself.
 
 Not sure? Type `/story` and say it in your own words. It finds the kind of work by itself.
 
+**Before new work, `/story` always asks which mode you want**, and suggests one. The examples below start after that answer.
+
+```text
+You:  /story PROJ-140 Large orders should need approval
+
+It:   Which mode?
+      1. Full            2. Ask first (my suggestion: "large" has no amount)
+      3. Only the cases  4. Test-first      5. Just answer
+```
+
+Name it yourself and it does not ask: `/story full: …`, `/story ask first: …`, `/story only the cases: …`, `/story test-first: …`, `/story just answer: …`.
+
 ---
 
 ## 1. Build a story
@@ -40,7 +53,7 @@ flowchart TD
     E --> F["You: read the report"]
     F -- "next" --> E
     F -- "this is wrong / clarify" --> E
-    F -- "last slice done" --> G["Prove: all checks, real run,<br/>break the code on purpose"]
+    F -- "last slice done" --> R["Fresh eyes: can a<br/>teammate read it?"] --> G["Prove: all checks, real run,<br/>break the code on purpose"]
     G --> H["You: does the proof<br/>convince you?"]
     H -- "no" --> E
     H -- "approved" --> I["Commit or pull request,<br/>only if you ask"]
@@ -240,7 +253,7 @@ Strict TDD for one small piece, without a story file.
 
 ```mermaid
 flowchart TD
-    A["/story test-first: ..."] --> B["You: approve the<br/>list of behaviours"] --> C["Red: one test fails"] --> D["Green: least code<br/>that passes"] --> E["Tidy"]
+    A["/story test-first: ..."] --> B["You: approve the<br/>list of behaviours"] --> C["Red: one test fails"] --> D["Green: simplest code<br/>that passes"] --> E["Tidy"]
     E -- "next behaviour" --> C
     E -- "list is finished" --> F["Break the code on purpose:<br/>do the tests notice?"]
     classDef you fill:#ffe08a,stroke:#b8860b,color:#000
@@ -467,6 +480,17 @@ Whole test suite first
 No SpotBugs
 ```
 
+It also drafts two short lists for `AGENTS.md`, and you correct them. They have the most effect on how the code reads:
+
+```text
+### Words we use
+| Meaning         | Use          | Not                      |
+| Customer number | `customerNo` | `custNum`, `customerId`  |
+
+### Good examples
+Service: src/main/java/com/acme/shop/order/OrderService.java
+```
+
 | Pace | It stops |
 | --- | --- |
 | `step` | when the failing tests are written, and after every slice |
@@ -474,6 +498,47 @@ No SpotBugs
 | `approvals` | only for the page and the proof |
 
 For one story only, say it in the chat: `pace: approvals`.
+
+## 16. Clear up a vague ticket first
+
+It also does this by itself when a doubt would change the result. "Ask first" makes it always stop and wait.
+
+```mermaid
+flowchart TD
+    A["/story ask first: ..."] --> B["Reads the ticket<br/>and the code"] --> C["What it understood, and<br/>at most 5 questions"]
+    C --> D["You: answer, or take<br/>the suggestions"]
+    D -- "a new doubt" --> C
+    D -- "ask the product owner" --> E["A message for the ticket.<br/>You post it"]
+    E -- "the answer" --> D
+    D -- "clear" --> F["You: go on?"] --> G["The page, as in 1"]
+    classDef you fill:#ffe08a,stroke:#b8860b,color:#000
+    class D,F you
+```
+
+**Example**
+
+```text
+You:  /story ask first: PROJ-140 Large orders should need approval. Handle old orders properly.
+
+It:   I understood: an order above some amount waits until a manager approves it.
+      From the code: the status WAITING_FOR_APPROVAL exists already. Nothing sets it.
+
+      Q1  "Large": from which amount?
+          a) above 10,000: exactly 10,000 is confirmed   (my suggestion: the report uses this limit)
+          b) from 10,000: exactly 10,000 waits
+          Decides: the limit, and 3 cases. Who knows: product owner
+      Q2  "Old orders": what happens to a confirmed order of 12,000 from last week?
+          a) stays confirmed   (my suggestion: it may be paid already)
+          b) goes back to waiting
+          Decides: whether data must be changed. Who knows: product owner
+
+You:  Q1 a, ask the product owner about Q2
+
+It:   Q1 is written down. For the ticket:
+      "What should happen to large orders that were confirmed before this change?
+       a) They stay confirmed. b) They go back to waiting for approval."
+      I have posted nothing. Come back with /story PROJ-140 and the answer.
+```
 
 ---
 

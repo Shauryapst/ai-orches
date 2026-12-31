@@ -54,7 +54,7 @@ A test written before the code must fail on **behavior**, not on compilation, be
 
 ## Making it pass
 
-The slice writes the least code that makes its tests pass, in the layer its tests target. Do not touch the tests of other slices. A case seems wrong: stop and ask; never bend the test.
+The slice writes the clearest code that makes its tests pass, and nothing they do not need, in the layer its tests target. Do not touch the tests of other slices. A case seems wrong: stop and ask; never bend the test.
 
 ## Test data
 

@@ -1,6 +1,7 @@
 # <ID>: <title>
 
 - Kind: <new behaviour | bug | refactor | question | incident>
+- Mode: <full | ask first | only the cases | just answer>
 - Size: <small | normal>
 - Status: understand
 - Contract approved: no

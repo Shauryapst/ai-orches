@@ -50,7 +50,7 @@ It cannot start here → try the closest thing that does (one test with the whol
 
 ## 6. A fresh pair of eyes
 
-`devflow-reviewer` reads the diff, the story and the results, without this chat's opinion. A finding counts as a problem when a failing test or a real output shows it. Otherwise it is a question.
+`devflow-reviewer` reads the diff, the story and the results, without this chat's opinion. A finding counts as a problem when a failing test or a real output shows it. Otherwise it is a question. No story, or no readability pass yet → ask it for that too, as a second brief without the story. Show those findings as suggestions, and change nothing for them without a yes.
 
 ## 7. The proof
 

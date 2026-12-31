@@ -9,6 +9,7 @@ Read only the file you need. Commands come from `AGENTS.md`; the repo's own styl
 | [quality.md](quality.md) | Checkstyle, PMD, SpotBugs, JaCoCo, optional Sonar |
 | [live-api.md](live-api.md) | starting the service safely and calling it |
 | [code-design.md](code-design.md) | layers, records, validation, errors, transactions, configuration |
+| [readable-code.md](readable-code.md) | names, comments, shape, and the readability pass |
 | [review-checklist.md](review-checklist.md) | Java and Spring mistakes to look for |
 | [refactoring.md](refactoring.md) | safe steps, Spring wiring traps, checking that behaviour is the same |
 | [incident.md](incident.md) | production evidence, common causes, ways to stop the harm |

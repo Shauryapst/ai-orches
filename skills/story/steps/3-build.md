@@ -10,10 +10,11 @@ Before the first slice: `Status: build`, and `story_check.py check docs/stories/
 
 1. **Test first** where a mistake would be a wrong answer: rules, validation, calculations, state changes, and every bug. Write the slice's tests, run them, and see them fail **for the right reason**: a wrong value or status, not a compile error.
 2. **No test first** for records, mappers, wiring and configuration. The compiler and the slice's own tests cover them.
-3. **Write the least code** that makes them pass. Follow the code next to it.
+3. **Write the clearest code** that makes them pass: [readable-code.md](../../_shared/stacks/java/readable-code.md). Follow the conventions next to it, not its mistakes. Business words are looked up, not invented.
 4. **Fast checks**: compile, this slice's tests, Checkstyle and PMD if the build has them, then
    `python3 "<prove skill>/scripts/quality_check.py" . --base <base>`. Fix what this change added. Leave old problems alone.
-5. **Save** with `S save D <slice>`. It refuses while a case has no passing test. It makes a save point to go back to (no commit) and prints the facts.
+5. **Readability pass, in the last slice only:** `devflow-reviewer` reads the diff of the whole story, new files included. Give it the diff and one good example, not the story or your opinion. The builder fixes the findings: no change in behaviour, no change to what a test expects. Then run step 4 and the tests again. You disagree with a finding → show it to the user, do not drop it silently.
+6. **Save** with `S save D <slice>`. It refuses while a case has no passing test. It makes a save point to go back to (no commit) and prints the facts.
 
 ## The report, after every slice
 
@@ -25,10 +26,11 @@ Changed:  OrderService.java (+14), OrderController.java (+9), 1 new test class
 Cases:    C4, C5, C6 passed. C5 failed first with 200 instead of 409.
 Look at:  OrderService.java:52, the state check. This is the risky line.
 Assumed:  nothing (or: … say if that is wrong)
+Names:    approverNo, from Order.java:31 · new: approvalLimit
 Next:     slice 3, two managers at the same time
 ```
 
-`Assumed` and `Look at` are never left out: this is where the user finds a mistake early. Then, at pace `slice`, stop and end with: `next · or just write: a question, something to clarify, or what is wrong`. The last slice does not stop: it goes on to the proof. At pace `approvals`, show the report and go on. At pace `step`, also stop when the tests are written and failing, and show each failure.
+`Assumed` and `Look at` are never left out: this is where the user finds a mistake early. `Names` lists business words only, and is left out when there are none. In the last slice, add what the readability pass changed. Then, at pace `slice`, stop and end with: `next · or just write: a question, something to clarify, or what is wrong`. The last slice does not stop: it goes on to the proof. At pace `approvals`, show the report and go on. At pace `step`, also stop when the tests are written and failing, and show each failure.
 
 **Whole suite first** (asked for, or in "Our way"): `S start D tests`, all tests of all slices with empty methods, all failing for their own reason, `S save D tests`, show the count, stop. Then the slices as usual, without changing a test.
 
@@ -41,5 +43,7 @@ Each test names its case, so it can be found later: `@DisplayName("<ID> C3 exact
 - **Stuck:** the same problem after three tries. Stop and report it as in [../references/stepping-in.md](../references/stepping-in.md).
 
 Something new and unrelated: write one line in `## Decisions` as a follow-up. Do not build it.
+
+**The user corrects a name or a comment:** fix it everywhere in this change. For a business word, offer one line under `### Words we use` in `AGENTS.md` at once: it needs no second time.
 
 **The user corrects you:** [../references/stepping-in.md](../references/stepping-in.md), before you change anything.

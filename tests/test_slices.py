@@ -209,3 +209,16 @@ def test_welcome_in_a_repo_without_stories(tmp_path):
 
 def test_no_welcome_once_there_is_a_story(repo):
     assert "Welcome" not in py(SL, "where", repo)[1]
+
+
+def test_an_unclear_story_waits_for_answers_not_for_next(tmp_path):
+    q = "| Q | Question | Answer | Blocking |\n| --- | --- | --- | --- |\n| Q1 | from which amount? | {} | yes: waiting for product owner |"
+    f = tmp_path / "docs/stories/P-9/story.md"
+    f.parent.mkdir(parents=True)
+    git(tmp_path, "init", "-qb", "main")
+    f.write_text(page(Questions=q.format("")).replace("Status: agree", "Status: understand"))
+    o = py(SL, "where", tmp_path)[1]
+    assert "Q1: from which amount? (waiting for product owner)" in o and "your suggestions" in o and "agree on the contract" not in o
+    f.write_text(page(Questions=q.format("above 10,000")).replace("Status: agree", "Status: understand"))
+    o = py(SL, "where", tmp_path)[1]
+    assert "your suggestions" not in o and "agree on the contract" in o

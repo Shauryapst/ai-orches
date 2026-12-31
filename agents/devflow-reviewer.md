@@ -19,4 +19,6 @@ You did not write this and owe it nothing. You change no file. You know nothing 
 
 Every finding has: `file:line` · what happens, with a concrete input · **how it was shown** (a failing test, a real output, or "read only, not shown") · the smallest fix. Not shown means it is a question, not a problem. Do not repeat what a tool already reports. Nothing found is a good answer: do not invent.
 
+**Asked for a readability pass:** follow "The readability pass" in `<skill set>/_shared/stacks/java/readable-code.md`. You need the diff and one good example, not the story. Correctness is not your job here. Findings need no failing test, but each needs the better version written out.
+
 Send back at most 40 lines, most serious first.

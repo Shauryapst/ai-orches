@@ -2,7 +2,7 @@
 import re
 
 import pytest
-from conftest import SKILLS, put, py
+from conftest import SKILLS, git, put, py
 from story_check import GRID
 
 HEAD = """# P-1: t
@@ -131,3 +131,51 @@ def test_status_lists_stories(tmp_path):
     put(tmp_path, {"docs/stories/P-1/story.md": page()})
     out = py("story/scripts/story_check.py", "status", tmp_path)[1]
     assert "| P-1 | new behaviour | agree | 0 of 1 | your approval of the contract |" in out
+
+
+def finished(tmp_path, entry="## P-1 · 2026-12-31 · x waits\n- Changed: POST /x\n- Why: y\n", status="done"):
+    put(tmp_path, {"P-1/story.md": page().replace("Status: agree", f"Status: {status}"), "P-1/proof.md": "p", "LOG.md": "# Finished stories\n\n" + entry})
+    return tmp_path / "P-1"
+
+
+def test_tidy_shows_first_and_removes_only_with_yes(tmp_path):
+    d = finished(tmp_path)
+    code, o = py("story/scripts/story_check.py", "tidy", d)
+    assert code == 0 and "would remove: P-1/story.md (NOT in git, gone for good)" in o and (d / "proof.md").exists()
+    code, o = py("story/scripts/story_check.py", "tidy", d, "--yes")
+    assert code == 0 and "removed: P-1/proof.md" in o and not d.exists() and "P-1" in (tmp_path / "LOG.md").read_text()
+
+
+def test_tidy_says_when_git_has_a_copy(tmp_path):
+    d = finished(tmp_path)
+    git(tmp_path, "init", "-qb", "main")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "x")
+    (d / "proof.md").write_text("changed after the commit")
+    o = py("story/scripts/story_check.py", "tidy", d)[1]
+    assert "P-1/story.md (in git, can be brought back)" in o and "P-1/proof.md (NOT in git" in o
+
+
+@pytest.mark.parametrize("change", [{"status": "prove"}, {"entry": "## P-1 · 2026-12-30 · first commit\n- a\n- b\n\n## P-1 · 2026-12-31 · second commit\n- a\n- b\n"}, {"entry": "## P-10 · 2026-12-31 · other\n- a\n- b\n"}, {"entry": "## P-1 · 2026-12-31 · x\n"}])
+def test_tidy_refuses_unfinished_unlogged_or_empty(tmp_path, change):
+    d = finished(tmp_path, **change)
+    assert py("story/scripts/story_check.py", "tidy", d, "--yes")[0] != 0 and (d / "story.md").exists() and (d / "proof.md").exists()
+
+
+def test_tidy_keeps_other_files_and_the_log_short(tmp_path):
+    many = "## P-1 · 2026-12-31 · x\n- a\n- b\n\n" + "".join(f"## O-{i} · {2026 if i < 31 else 2025}-01-01 · t\n- a\n- b\n\n" for i in range(33))
+    d = finished(tmp_path, many)
+    put(d, {"notes.md": "mine"})
+    code, o = py("story/scripts/story_check.py", "tidy", d, "--yes")
+    log, y26, y25 = [(tmp_path / f).read_text() for f in ("LOG.md", "LOG-2026.md", "LOG-2025.md")]
+    assert code == 0 and "stays: notes.md" in o and (d / "notes.md").exists()
+    assert log.count("\n## ") == 30 and log.startswith("# Finished stories") and "## P-1 " in log and "## O-28 " in log and "## O-29 " not in log
+    assert y26.index("## O-29 ") < y26.index("## O-30 ") and y25.index("## O-31 ") < y25.index("## O-32 ")
+
+
+def test_tidy_shows_the_decisions_and_takes_a_long_entry(tmp_path):
+    d = finished(tmp_path, "## P-1 · 2026-12-31 · x\n" + "- Decided: a, because b\n" * 20)
+    put(d, {"story.md": (d / "story.md").read_text() + "\n## Decisions\n\n<!-- hint -->\n2026-12-30: a status, not a flag\n"})
+    code, o = py("story/scripts/story_check.py", "tidy", d)
+    assert code == 0 and "a status, not a flag" in o and "hint" not in o
+    assert py("story/scripts/story_check.py", "tidy", d, "--yes")[0] == 0 and not d.exists()

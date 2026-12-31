@@ -5,6 +5,7 @@
 | You want to | Type |
 | --- | --- |
 | do any work: story, bug, refactor, experiment, production problem | `/story <in your own words>` |
+| be asked everything that is unclear in a ticket, before anything is built | `/story ask first: <story>` |
 | only the list of cases, to discuss with someone | `/story only the cases: <story>` |
 | write one rule or class strictly test-first, without a story file | `/story test-first: <rule>` |
 | know what a change breaks elsewhere | `/impact <change>` |
@@ -15,7 +16,7 @@
 | ask something, from any chat | `/devflow-help <question>` |
 | set up a repo, or change how DevFlow works in it | `/setup-repo` |
 
-Not sure? `/story`. It finds the kind of work by itself, and asks before anything large.
+Not sure? `/story`. It finds the kind of work by itself, and always asks which mode you want before new work: full, ask first, only the cases, test-first or just answer. Name it, like `/story full: …`, and it does not ask.
 
 ## Stepping in, in the middle of a story
 
@@ -51,6 +52,10 @@ You may edit the code yourself at any time between slices. It notices, reads you
 ## Questions while it works
 
 Open a second chat and use `/devflow-help`. It only reads. Do not run `/story` for the same story in two chats, and do not start a build in the same folder while a slice is running: they overwrite each other's results. Want to try something meanwhile? Use a second copy: `git worktree add ../<repo>-try HEAD`.
+
+## Too many story files?
+
+When a story is done, a few lines go into `docs/stories/LOG.md`, and it offers to remove `story.md` and `proof.md`. For stories from before: `/story tidy the finished stories`. It writes the missing entries, shows what would go, and waits for your yes. Want to keep the files? Write `Keep story.md and proof.md` under "Our way".
 
 ## Changing the flow
 

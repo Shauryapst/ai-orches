@@ -1,6 +1,6 @@
 # Java code design
 
-Follow the repo first: its package layout, its written rules and the neighbouring classes win over this file. This file says what good looks like when the repo has no opinion, and what to look for when you read the code.
+Follow the repo's conventions first: its package layout, its written rules and its naming style win over this file. That does not make the logic next door right: see [readable-code.md](readable-code.md), also for names and comments. This file says what good looks like when the repo has no opinion, and what to look for when you read the code.
 
 ## Where things live
 
@@ -40,6 +40,6 @@ Controller → service → repository, dependencies pointing inward only. Contro
 - **Outbound calls:** explicit connect and read timeouts; map remote errors to domain exceptions at the client boundary.
 - **Events and async:** `@TransactionalEventListener(phase = AFTER_COMMIT)` when the listener must see committed data; `@Async` methods return `CompletableFuture` and log their failures.
 
-## Smallest change
+## The right size of a change
 
-Write the least code the slice's tests need, in the layer those tests target. No speculative interfaces, no new abstraction for one implementation, no renames outside scope. A fix changes the line that is wrong, plus the test that proves it.
+Build what the slice's cases need, in the layer those tests target, in the form that is easiest to read afterwards. That can be more or fewer lines than a patch. A fix removes the cause: when the wrong line sits in a badly shaped expression or method, reshape that one, with tests around it first. No speculative interfaces, no abstraction for one implementation, no renames or clean-up outside it.
